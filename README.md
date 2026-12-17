@@ -30,6 +30,11 @@ So the work starts with the situation, not the deliverable.
 
 **Ideas deserve execution.**
 
+The visual identity pairs a dark, photographic studio hero and layered device mockups
+with alternating light and ink sections. Review the current unmerged redesign captures
+in [`docs/pr/v2/`](docs/pr/v2/README.md); the earlier v6.0.0 evidence is retained
+separately for history.
+
 ## The four areas of work
 
 | Area | What it covers | Status |
@@ -63,11 +68,11 @@ Founding prices apply to the first 50 clients. Current details live on the [pric
 |---|---|
 | `tools/build.py` | Build entry point — renders every page from one source of truth |
 | `tools/trlsite/config.py` | Brand, contact, price and navigation constants |
-| `tools/trlsite/ui.py` | Shared chrome and components (head, header, footer, buttons, plates) |
+| `tools/trlsite/ui.py` | Shared chrome and components (head, header, footer, buttons, art, cards, rows, steps) |
 | `tools/trlsite/pages/` | Page content, grouped by intent |
 | `assets/css/style.css` | Design system: tokens, typography, layout, components, responsive rules |
 | `assets/js/main.js` | Mobile menu, scroll reveals, enquiry form (progressive enhancement only) |
-| `assets/fonts/`, `assets/img/` | Self-hosted typefaces and optimised plates (WebP + JPEG) |
+| `assets/fonts/`, `assets/img/` | Self-hosted typefaces and responsive art assets (WebP + JPEG) |
 | `docs/` | Development notes, templates and delivery evidence |
 
 ```bash

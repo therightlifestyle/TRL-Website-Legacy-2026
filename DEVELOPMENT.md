@@ -68,9 +68,11 @@ footer.
 type, layout, chrome, components, forms, motion, responsive, print.
 
 - Colours, type, spacing and geometry are CSS custom properties at the top.
-- The palette is monochrome (ink / paper / silver / warm canvas) with a single
-  accent — TRL green `#1c5f42` — used for the brand mark, focus rings, tags and
-  the WhatsApp action. Do not introduce new accent colours.
+- The palette combines ink, paper, canvas and mist surfaces with a single
+  green accent family: `#1c5f42` (accent) and `#38a173` (bright accent). Use
+  the existing tokens for tags, focus rings and interactive states; do not add
+  unrelated accent colours. The visual system intentionally alternates light,
+  photographic and dark sections rather than flattening the whole page.
 - Typography: Sora 700/800 for display, Instrument Sans for body. Both are
   self-hosted from `assets/fonts/`; no network requests are made for fonts.
 - Dark sections invert the token set (`--text`, `--line`, `--accent`) instead of
@@ -80,14 +82,18 @@ type, layout, chrome, components, forms, motion, responsive, print.
 
 ## Images
 
-Plates are monochrome editorial photographs, committed as two widths (800 and
-1400 px, or 640 and 1200 px for the hero) in both WebP and JPEG. `ui.plate()`
-emits a `<picture>` element with `srcset`, `sizes`, explicit dimensions, lazy
-loading below the fold and `fetchpriority="high"` for the hero.
+Art-directed photographs are committed as two widths (800 and 1400 px; the
+hero background has 1000 and 1600 px variants) in WebP and JPEG. `ui.art()`
+emits a WebP `<source>` with JPEG fallback, responsive `srcset`/`sizes`,
+explicit dimensions, lazy loading below the fold and high fetch priority for
+hero imagery. Reusable area and project cards use the matching `art-<name>-<width>`
+assets. The large PNG source plates live in the ignored `assets/img/src/` folder;
+only optimised exports belong in the repository.
 
-When replacing a plate, keep the same file naming (`plate-<name>-<width>.<ext>`)
-so the component picks it up, and keep the aspect ratio aligned with the ratio
-variant used on the page (`wide`, `tall` or `square`).
+When replacing art, keep the established filename (`art-<name>-<width>.<ext>`)
+and the aspect ratio expected by its component. The home device-frame screenshots
+are separate image assets and should be recaptured from the local generated site
+when the UI shown inside them materially changes.
 
 ## Preview
 

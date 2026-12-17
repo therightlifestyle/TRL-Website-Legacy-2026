@@ -2,7 +2,7 @@
 from ..config import (
     AUDIT, BUILD, EMAIL, HOURS, PHONE_DISPLAY, WA_AUDIT, WA_HELLO, IG, TT,
 )
-from ..ui import btn, cta_panel, facts, faq, icon, linkarrow, section_head, tag
+from ..ui import art, btn, card, cta_panel, facts, faq, icon, linkarrow, section_head, stats, tag
 
 
 def questions():
@@ -57,24 +57,44 @@ def questions():
     }
     body = f"""
 <section class="phero">
-  <div class="wrap">
+  <div class="wrap wrap--wide">
     <div class="phero__grid">
       <div>
         <p class="kicker"><b>01</b> Questions</p>
         <h1 class="h1" style="margin-top:1rem">Straight answers, including the awkward ones.</h1>
         <p class="lead">What TRL does, what things cost, who owns the work and what this website does with your information.</p>
+        <div class="actions mt-m">{btn("Ask directly", WA_HELLO, "ink", ext=True, ico="wa")}{btn("Email", "mailto:" + EMAIL, "line", ico="mail")}</div>
       </div>
       <div class="phero__aside">
-        <p class="small">Still unclear? Ask directly.</p>
-        <div class="actions">{btn("WhatsApp", WA_HELLO, "wa", ext=True, ico="wa")}{btn("Email", "mailto:" + EMAIL, "line", ico="mail")}</div>
+        <p class="small">Twelve questions, answered plainly.</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><span class="tag tag--live">Pricing</span><span class="tag tag--request">Process</span><span class="tag tag--dev">Privacy</span></div>
+        <p class="small">Something missing? WhatsApp is answered every day, 10am–10pm PKT.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap wrap--narrow">
-    {faq(items)}
+  <div class="wrap wrap--wide">
+    <div class="split split--visual">
+      <div class="rail" style="position:sticky">
+        <div class="rail__box">
+          <h2>Still unclear?</h2>
+          <p class="small">Send the question. A one-line message is a perfectly good first contact.</p>
+          <div class="actions" style="margin-top:.7rem">{btn("WhatsApp", WA_HELLO, "wa", sm=True, ext=True, ico="wa")}</div>
+        </div>
+        <div class="rail__box">
+          <h2>Useful pages</h2>
+          <ul>
+            <li><a href="pricing.html">Pricing &amp; ways to start</a></li>
+            <li><a href="how-it-works.html">How a project runs</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div>{faq(items)}</div>
+    </div>
   </div>
 </section>
 
@@ -98,27 +118,28 @@ def questions():
 def contact():
     body = f"""
 <section class="phero">
-  <div class="wrap">
+  <div class="wrap wrap--wide">
     <div class="phero__grid">
       <div>
         <p class="kicker"><b>01</b> Contact</p>
         <h1 class="h1" style="margin-top:1rem">Tell us what you are trying to build.</h1>
         <p class="lead">A few honest sentences about the situation are more useful than a perfect brief. You will get a reply the same working day.</p>
+        <div class="actions mt-m">{btn("WhatsApp now", WA_HELLO, "ink", ext=True, ico="wa")}{btn("Book an audit", "pricing.html#audit", "line")}</div>
       </div>
       <div class="phero__aside">
         <p class="small">WhatsApp · Email · Enquiry form</p>
         <p class="small">{HOURS}</p>
         <p class="small">Replies within one working day</p>
-        <div class="actions">{btn("WhatsApp now", WA_HELLO, "wa", ext=True, ico="wa")}</div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><span class="tag tag--live">Available now</span><span class="tag tag--request">By request</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap">
+  <div class="wrap wrap--wide">
     <div class="split">
-      <div class="stack">
+      <div class="stack contact-panel">
         <h2 class="h2">Send an enquiry.</h2>
         <p class="body-lg">This form does not send anything to a server and nothing is stored. When you press one of the buttons, it assembles your message and opens WhatsApp or your email app with the text ready for you to send.</p>
 

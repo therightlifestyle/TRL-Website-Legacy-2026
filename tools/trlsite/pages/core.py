@@ -4,8 +4,9 @@ from ..config import (
     POSITIONING, TT, WA_AUDIT, WA_HELLO,
 )
 from ..ui import (
-    bullets, btn, card, cta_panel, deflist, facts, icon, linkarrow, plate, rows,
-    section_head, steps, tag,
+    area_card, art, browser_frame, bullets, btn, card, cta_panel, deflist, facts,
+    icon, linkarrow, pcard, phone_frame, rows, section_head, shot, stats, steps,
+    tag, ticker,
 )
 
 
@@ -13,10 +14,26 @@ from ..ui import (
 def home():
     areas = (
         '<div class="grid grid--4">'
-        + card("01", "Business", "Guidance, setup support and strategy for people turning an idea into a working business.", "services-business.html", status="request", foot="Business services")
-        + card("02", "Creative", "Brand identity, design and content that make a business look as serious as it is.", "services-creative.html", status="request", foot="Creative services")
-        + card("03", "Technology", "Websites, automation, AI and internal systems that take repetitive work off your desk.", "services-technology.html", status="live", foot="Technology services")
-        + card("04", "Ventures", "Digital products, tools and platforms — the long-term side of TRL.", "services-ventures.html", status="dev", foot="In development")
+        + area_card("01", "Business",
+                    "Strategy, setup and operating decisions — the thinking that comes before anything is designed.",
+                    "services-business.html",
+                    image="business", alt="Business charts, grid paper and a green notebook laid out on a desk.",
+                    status="request", items=("Guidance &amp; strategy", "Setup support", "Operations"), foot="Business")
+        + area_card("02", "Creative",
+                    "Identity systems, visual design and content that make serious work look serious.",
+                    "services-creative.html",
+                    image="creative", alt="A brand identity kit: printed cards, swatches in black, white and green, embossed paper.",
+                    status="request", items=("Brand identity", "Visual design", "Content"), foot="Creative")
+        + area_card("03", "Technology",
+                    "Websites, automation, AI and internal systems that carry the routine work.",
+                    "services-technology.html",
+                    image="technology", alt="A dark code editor with green syntax highlights on a modern display.",
+                    status="live", items=("Websites", "Automation &amp; AI", "Systems"), foot="Technology")
+        + area_card("04", "Ventures",
+                    "Digital products, tools and platforms being built for release later.",
+                    "services-ventures.html",
+                    image="ventures", alt="A matte black product prototype with a thin green light ring on a concrete plinth.",
+                    status="dev", items=("Templates", "Small tools", "Platforms"), foot="Ventures")
         + "</div>"
     )
 
@@ -31,30 +48,26 @@ def home():
 
     work = (
         '<div class="grid grid--3">'
-        + '<a class="card reveal" href="projects.html#trl-site">'
-        '<div class="card__top"><span class="card__num">P.01</span>' + tag("live") + "</div>"
-        '<h3 class="h3 card__title">This website</h3>'
-        "<p>A hand-built static site: design system, page architecture, content and a Python build step. Live on GitHub Pages.</p>"
-        '<span class="card__foot"><span>Live project</span><span class="card__arrow" aria-hidden="true">→</span></span></a>'
-        + '<a class="card reveal" href="projects.html#enquiry-flow">'
-        '<div class="card__top"><span class="card__num">P.02</span>' + tag("dev") + "</div>"
-        '<h3 class="h3 card__title">Enquiry-to-order flow</h3>'
-        "<p>A worked example of how a WhatsApp enquiry becomes a recorded order, a confirmation and a reminder.</p>"
-        '<span class="card__foot"><span>Concept demonstration</span><span class="card__arrow" aria-hidden="true">→</span></span></a>'
-        + '<a class="card reveal" href="projects.html#systems-map">'
-        '<div class="card__top"><span class="card__num">P.03</span>' + tag("request") + "</div>"
-        '<h3 class="h3 card__title">Systems map</h3>'
-        "<p>The deliverable at the centre of a Systems Audit: one page showing every step, owner and hand-off.</p>"
-        '<span class="card__foot"><span>Deliverable template</span><span class="card__arrow" aria-hidden="true">→</span></span></a>'
+        + pcard("Enquiry-to-order flow", "How a WhatsApp message becomes a recorded order, a confirmation and a reminder.",
+                "projects.html#enquiry-flow", meta="P.02 · Concept demonstration", image="flow", status="dev",
+                alt="Glowing nodes and lines forming an automation workflow on a dark background.")
+        + pcard("The Right Lifestyle — brand & website", "Identity system, 17-page architecture and a hand-written static build.",
+                "projects.html#trl-site", meta="P.01 · Live project", image="technology", status="live",
+                alt="A dark code editor with green syntax highlights.")
+        + pcard("Systems Map", "The one-page deliverable at the centre of every audit: steps, owners and hand-offs.",
+                "projects.html#systems-map", meta="P.03 · Deliverable template", image="studio", status="request",
+                alt="A calm studio interior with a long table and green chair.")
         + "</div>"
     )
 
-    principles = deflist([
-        ("Understand first", "We look at how the work actually happens — not how the software brochure says it should."),
-        ("Build the smallest useful thing", "A reliable flow beats an ambitious system nobody maintains."),
-        ("Make it handover-ready", "Written notes, plain tools and no dependency on us to keep it running."),
-        ("Say what is true", "If something is not built, not tested or not ready, the site says so."),
-    ])
+    principles = (
+        '<div class="grid grid--4">'
+        + card("01", "Understand first", "We map how the work actually happens before proposing what to build.", "how-it-works.html", foot="The process", ico="chart")
+        + card("02", "Build the smallest useful thing", "A reliable flow beats an ambitious system nobody maintains.", "services-technology.html", foot="Technology", ico="code")
+        + card("03", "Handover, not dependency", "Written notes, plain tools, and no need for us to keep it running.", "how-it-works.html", foot="The process", ico="check")
+        + card("04", "Say what is true", "If something is not built, not tested or not ready, the site says so.", "about.html", foot="About TRL", ico="pen")
+        + "</div>"
+    )
 
     journey = steps([
         ("Discover", "You find TRL through a search, a link or a conversation."),
@@ -66,112 +79,145 @@ def home():
 
     body = f"""
 <section class="hero">
-  <div class="wrap">
-    <div class="hero__grid">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="wrap wrap--wide">
+    <div class="hero__inner">
       <div class="hero__copy">
         <p class="kicker"><b>TRL</b> Creative · Business · Technology</p>
-        <h1 class="display hero__title">Ideas deserve<br>execution.</h1>
+        <h1 class="display hero__title">Ideas deserve execution.</h1>
         <p class="hero__sub">{POSITIONING}</p>
         <div class="actions hero__actions">
-          {btn("Start a project", "contact.html", "ink", ico="arrow")}
-          {btn("Explore services", "services.html", "line")}
+          {btn("Start a project", "contact.html", "light", ico="arrow")}
+          {btn("Explore services", "services.html", "outline-light")}
+        </div>
+        <div class="hero__proof">
+          <span class="tag tag--live">Available now · Web</span>
+          <span class="tag tag--request">By request · Brand</span>
+          <span class="tag tag--dev">In development · Products</span>
         </div>
       </div>
-      <div class="hero__plate">
-        {plate("hero", "A concrete corner cut by a hard diagonal of sunlight — an abstract study in structure and light.", ratio="tall", priority=True, widths=(640, 1200), sizes="(max-width: 1080px) 100vw, 42vw", caption=("Fig. 01 — Structure", f"{CITY}, {ABBR}"))}
+      <div class="stage">
+        {browser_frame(shot("assets/img/shot-services-desktop.jpg", "The TRL services page shown in a browser window.", width=1120, height=700, priority=True))}
+        {phone_frame(shot("assets/img/shot-projects-mobile.jpg", "The TRL projects page shown on a phone.", width=280, height=560))}
+        <div class="stage__chip">
+          <em aria-hidden="true">→</em>
+          <span><b>Systems Audit</b>PKR {AUDIT} · 3–5 working days</span>
+        </div>
       </div>
     </div>
-    <dl class="metabar">
-      <div><dt>Based in</dt><dd>{CITY}, Pakistan</dd></div>
-      <div><dt>Working with</dt><dd>Individuals · Businesses · Partners</dd></div>
-      <div><dt>Ways to start</dt><dd>Audit · Project · Build</dd></div>
-    </dl>
   </div>
+  {ticker(["Websites &amp; digital presence", "Automation &amp; AI", "Brand identity", "Systems audit", "Business guidance", "Creative direction", "Internal tools", "Digital products"])}
 </section>
 
-<section class="section section--canvas" aria-labelledby="intro-title">
+<section class="section section--tight bg-grid">
   <div class="wrap">
     <div class="split">
       <div class="stack">
         <p class="kicker"><b>01</b> The brand</p>
-        <h2 class="statement" id="intro-title">Most ideas don’t fail because they are wrong. They stall because nobody turns them into a working system.</h2>
+        <h2 class="statement h2">Most ideas don’t fail because they are wrong. They stall because nobody turns them into a working system.</h2>
       </div>
       <div class="stack">
         <p class="body-lg">The Right Lifestyle is a creative and technology brand built around one belief: useful ideas should leave the notebook and start earning their keep. That can mean a sharper brand, a website that finally explains the business, or a small automated flow that removes an hour of copy-paste from every day.</p>
-        <p class="body-lg">We work with individuals and business owners across Pakistan — from a first-time founder who needs a direction, to an established shop that needs its enquiries, orders and follow-ups to stop living in someone’s head.</p>
+        <p class="body-lg">We work with individuals and business owners across Pakistan — from a first-time founder who needs a direction, to an established shop whose enquiries, orders and follow-ups all live in someone’s head.</p>
         <div class="actions mt-m">{linkarrow("About the brand", "about.html")}{linkarrow("How we work", "how-it-works.html")}</div>
+      </div>
+    </div>
+    {stats([(f"PKR {AUDIT}", "Systems Audit, founding price"), ("3–5 days", "Audit delivery"), ("50 / 50", "Payment on builds"), ("10am–10pm", "Every day, PKT")])}
+  </div>
+</section>
+
+<section class="section section--canvas">
+  <div class="wrap">
+    {section_head("02", "Areas of work", "Four disciplines, one standard.", "Each area is labelled honestly: what is available now, what we take on by request, and what is still being built.")}
+    {areas}
+  </div>
+</section>
+
+<section class="section showcase">
+  <div class="wrap wrap--wide">
+    <div class="split split--visual">
+      <div class="stack">
+        <p class="kicker"><b>03</b> In the work</p>
+        <h2 class="h2">From a customer message to a confirmed order — without anyone retyping it.</h2>
+        <p class="lead mt-s">A worked demonstration of the kind of flow TRL designs: the enquiry arrives, the right details get captured, the order is recorded, the customer is confirmed, and a reminder goes out if it goes quiet.</p>
+        {bullets([
+            "Structured openings instead of free-text chaos",
+            "One record with the details that actually matter",
+            "Automatic confirmation and a single follow-up",
+            "A human hand-off for anything sensitive",
+        ])}
+        <div class="actions mt-m">
+          <span class="tag tag--dev">Concept demonstration</span>
+          {linkarrow("See it on the work page", "projects.html#enquiry-flow", light=True)}
+        </div>
+      </div>
+      <div class="feature__media">
+        {art("flow", "Glowing nodes connected by thin lines forming a branching automation workflow on a dark background.", ratio="wide", sizes="(max-width: 1000px) 100vw, 55vw")}
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="areas-title">
+<section class="section">
   <div class="wrap">
-    {section_head("02", "Areas of work", 'Four areas, one standard.', "Each area is labelled honestly: what is available now, what we take on by request, and what is still being built.")}
-    {areas}
-  </div>
-</section>
-
-<section class="section section--canvas" aria-labelledby="services-title">
-  <div class="wrap">
-    {section_head("03", "Featured services", 'Where most projects start.', "Six services that cover the majority of what people ask us for.")}
+    {section_head("04", "Featured services", "Where most projects start.", "Six services that cover the majority of what people ask us for.")}
     {featured}
   </div>
 </section>
 
-<section class="section" aria-labelledby="work-title">
+<section class="section section--canvas">
   <div class="wrap">
-    {section_head("04", "Selected work", 'Small portfolio. Honest labels.', "We are early. Everything shown here is real, a demonstration, or a template — and each one says which.")}
+    {section_head("05", "Selected work", "Small portfolio. Honest labels.", "We are early. Everything shown here is real, a demonstration, or a template — and each one says which.")}
     {work}
     <div class="actions mt-l">{linkarrow("See all work", "projects.html")}</div>
   </div>
 </section>
 
-<section class="section section--ink" aria-labelledby="approach-title">
+<section class="section section--mist">
   <div class="wrap">
-    <div class="split">
-      <div class="stack">
-        <p class="kicker"><b>05</b> Approach</p>
-        <h2 class="h2" id="approach-title">A project should leave you more capable, not more dependent.</h2>
-        <p class="lead mt-m">We keep scope small, documentation plain, and the handover real. If something is outside what we can deliver well, we say so before you pay.</p>
-      </div>
-      <div>{principles}</div>
-    </div>
+    {section_head("06", "Approach", "A project should leave you more capable, not more dependent.", "Four rules we apply to every engagement — including this website.")}
+    {principles}
   </div>
 </section>
 
-<section class="section" aria-labelledby="journey-title">
+<section class="section">
   <div class="wrap">
-    {section_head("06", "Customer journey", 'Discover → Understand → Explore → Trust → Enquire.', "The same path every visitor takes, whether they arrive from a search result, a WhatsApp forward or a business card.")}
+    {section_head("07", "Customer journey", "Discover → Understand → Explore → Trust → Enquire.", "The same path every visitor takes, whether they arrive from a search result, a WhatsApp forward or a business card.")}
     {journey}
   </div>
 </section>
 
-<section class="section section--ink" aria-labelledby="philosophy-title">
+<section class="section section--canvas">
   <div class="wrap">
-    <div class="split">
-      <blockquote class="quote" id="philosophy-title">“{PHILOSOPHY}”<span class="quote__by">{FOUNDER} — Founder</span></blockquote>
+    <div class="split split--visual">
+      <blockquote class="quote">“{PHILOSOPHY}”<span class="quote__by">{FOUNDER} — Founder</span></blockquote>
       <div class="stack">
         <p class="body-lg">A business that only serves its owner is a job with extra paperwork. The version worth building creates room for someone else: a family member who takes over the accounts, an employee who can run the process, a customer who gets an answer at 11pm without waking anyone.</p>
         <p class="body-lg">That is the test we apply to our own work — including this website.</p>
-        <div class="actions mt-m">{linkarrow("Read the founder’s note", "founder.html", light=True)}</div>
+        {art("studio", "A calm modern studio interior with a long table, framed blank prints and a deep green chair.", ratio="wide", sizes="(max-width: 1000px) 100vw, 50vw")}
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="founder-title">
+<section class="section">
   <div class="wrap">
-    <div class="feature">
-      <div class="feature__media">
-        {plate("business", "Interlocking stone steps lit from a low angle — a study in sequence and structure.", ratio="wide")}
+    <div class="split split--visual">
+      <div class="founder-card">
+        <span class="founder-card__mark" aria-hidden="true">RM</span>
+        <div>
+          <p class="founder-card__name">{FOUNDER}</p>
+          <p class="founder-card__role">Founder · {CITY}, Pakistan</p>
+        </div>
+        <p class="founder-card__line">One person, direct contact, written scope. You speak to the person doing the work.</p>
+        <div class="actions">{btn("Meet the founder", "founder.html", "outline-light", sm=True)}</div>
       </div>
       <div class="stack">
-        <p class="kicker"><b>07</b> Founder</p>
-        <h2 class="h2" id="founder-title">Built by one person, accountable end to end.</h2>
-        <p class="body-lg">TRL is run by {FOUNDER} from {CITY}. You speak to the person doing the work — no account manager, no hand-off to a team you never meet.</p>
+        <p class="kicker"><b>08</b> Founder</p>
+        <h2 class="h2">Built by one person, accountable end to end.</h2>
+        <p class="body-lg">TRL is run by {FOUNDER} from {CITY}. There is no account manager and no hand-off to a team you never meet — the person you speak to is the person building it.</p>
         <p class="body-lg">The brand exists to make useful opportunities, knowledge and technology more accessible to people who are usually priced out of them.</p>
-        <div class="actions mt-m">{linkarrow("Meet the founder", "founder.html")}</div>
+        <div class="actions mt-m">{btn("Start a project", "contact.html", "ink", ico="arrow")}{linkarrow("Read the founder’s note", "founder.html")}</div>
       </div>
     </div>
   </div>
@@ -189,7 +235,7 @@ def home_schema():
             {
                 "@type": "Organization",
                 "@id": "https://therightlifestyle.github.io/TheRightLifestyle/#org",
-                "name": "TRL — " + "The Right Lifestyle",
+                "name": "TRL — The Right Lifestyle",
                 "alternateName": "TRL",
                 "url": "https://therightlifestyle.github.io/TheRightLifestyle/",
                 "logo": "https://therightlifestyle.github.io/TheRightLifestyle/assets/img/icon-192.png",
@@ -216,20 +262,21 @@ def home_schema():
 # ── ABOUT ───────────────────────────────────────────────────────────────────
 def about():
     body = f"""
-<section class="phero">
-  <div class="wrap">
+<section class="phero phero--media">
+  <div class="wrap wrap--wide">
     <div class="phero__grid">
       <div>
         <p class="kicker"><b>01</b> About TRL</p>
         <h1 class="h1" style="margin-top:1rem">A creative and technology brand, built to make ideas usable.</h1>
         <p class="lead">{POSITIONING}</p>
+        <div class="actions mt-m">{btn("Start a project", "contact.html", "ink", ico="arrow")}{btn("See the work", "projects.html", "line")}</div>
       </div>
-      <div class="phero__aside">
-        <p class="small">Founded by {FOUNDER}</p>
-        <p class="small">Based in {CITY}, Pakistan</p>
-        <p class="small">Working across business, creative and technology</p>
-        <p class="small">Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-      </div>
+      <figure class="phero__visual">
+        <img src="assets/img/art-studio-1400.jpg" srcset="assets/img/art-studio-800.jpg 800w, assets/img/art-studio-1400.jpg 1400w"
+             sizes="(max-width: 1000px) 100vw, 44vw" alt="A calm studio interior: long table, framed blank prints and a deep green chair."
+             width="1400" height="764" fetchpriority="high" decoding="async">
+        <figcaption>{CITY}, Pakistan · creative · business · technology</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -254,20 +301,21 @@ def about():
   <div class="wrap">
     {section_head("03", "Why it exists", "Useful opportunities should not be a closed door.")}
     <div class="grid grid--3">
-      <div class="card reveal"><div class="card__top"><span class="card__num">01</span></div><h3 class="h3 card__title">Access</h3><p>Good advice, decent design and working software are usually sold in packages priced for companies that already have them. TRL exists to make a serious version reachable for individuals and small businesses in Pakistan.</p></div>
-      <div class="card reveal"><div class="card__top"><span class="card__num">02</span></div><h3 class="h3 card__title">Execution</h3><p>Ideas are abundant; finished ones are not. The brand is built around doing the unglamorous part — writing the page, wiring the flow, testing the form, handing it over.</p></div>
-      <div class="card reveal"><div class="card__top"><span class="card__num">03</span></div><h3 class="h3 card__title">Opportunity</h3><p>Every project should leave the owner with something reusable: a documented process, a system they can run, a skill they did not have before.</p></div>
+      {card("01", "Access", "Good advice, decent design and working software are usually sold in packages priced for companies that already have them. TRL exists to make a serious version reachable for individuals and small businesses in Pakistan.", "services.html", foot="Services", ico="chart")}
+      {card("02", "Execution", "Ideas are abundant; finished ones are not. The brand is built around doing the unglamorous part — writing the page, wiring the flow, testing the form, handing it over.", "how-it-works.html", foot="The process", ico="check")}
+      {card("03", "Opportunity", "Every project should leave the owner with something reusable: a documented process, a system they can run, a skill they did not have before.", "founder.html", foot="Founder", ico="spark")}
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="split">
+    <div class="split split--visual">
       <div class="stack">
         <p class="kicker"><b>04</b> Mission</p>
         <h2 class="h2">Help people convert ambition into something that works.</h2>
         <p class="body-lg">Concretely: clearer brands, faster websites, simpler operations, and fewer hours lost to work that a machine should be doing.</p>
+        {linkarrow("See the four areas", "services.html")}
       </div>
       <div>{facts([
         ("Brand", "TRL — The Right Lifestyle"),
@@ -283,11 +331,16 @@ def about():
 
 <section class="section section--canvas">
   <div class="wrap">
-    {section_head("05", "Philosophy", "The brand in one sentence.", "This is not a slogan. It is the filter used to decide which projects to take.")}
-    <blockquote class="quote statement--wide">{PHILOSOPHY}</blockquote>
-    <div class="grid grid--2 mt-l">
-      <p class="body-lg">A business that only serves its owner is a job with extra paperwork. The version worth building creates room for someone else — a person who can take over a process, a customer who gets an answer, a family that benefits from the effort.</p>
-      <p class="body-lg">Practically, that means we favour work that can be understood and maintained by the person who owns it, and we document as we go.</p>
+    <div class="split split--visual">
+      <div class="feature__media">
+        {art("business", "Business charts, grid paper, a ruler and a green notebook on a warm desk surface.", ratio="wide", sizes="(max-width: 1000px) 100vw, 50vw")}
+      </div>
+      <div class="stack">
+        <p class="kicker"><b>05</b> Philosophy</p>
+        <blockquote class="quote" style="font-size:clamp(1.5rem,2.6vw,2.1rem)">{PHILOSOPHY}</blockquote>
+        <p class="body-lg">A business that only serves its owner is a job with extra paperwork. The version worth building creates room for someone else — a person who can take over a process, a customer who gets an answer, a family that benefits from the effort.</p>
+        <p class="body-lg">Practically, that means we favour work that can be understood and maintained by the person who owns it, and we document as we go.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -295,36 +348,27 @@ def about():
 <section class="section">
   <div class="wrap">
     {section_head("06", "Approach", "How the work is actually done.")}
-    <div class="split">
-      <div class="stack">
-        <h2 class="h3">Understand before proposing</h2>
-        <p class="body-lg">We ask what happens today, who does it, and where it breaks. The first useful output is often a written map, not a design.</p>
-        <h2 class="h3 mt-l">Agree scope in writing</h2>
-        <p class="body-lg">Deliverables, sequence, timeline and price are set before work starts. Changes are quoted, not absorbed silently.</p>
-        <h2 class="h3 mt-l">Build in small, testable steps</h2>
-        <p class="body-lg">You see progress early. Nothing important is revealed for the first time at the end.</p>
-        <h2 class="h3 mt-l">Hand over properly</h2>
-        <p class="body-lg">Files, access, notes and a walkthrough. If you want to take it in-house, you can.</p>
-      </div>
-      <div class="stack">
-        {plate("creative", "Folded paper and a plaster sphere on stone, side-lit — a study of material and composition.", ratio="square")}
-        <div class="actions">{linkarrow("See how we work", "how-it-works.html")}</div>
-      </div>
+    <div class="grid grid--2">
+      <div class="card reveal"><div class="card__top"><span class="card__num">01</span></div><h3 class="h3 card__title">Understand before proposing</h3><p>We ask what happens today, who does it, and where it breaks. The first useful output is often a written map, not a design.</p></div>
+      <div class="card reveal"><div class="card__top"><span class="card__num">02</span></div><h3 class="h3 card__title">Agree scope in writing</h3><p>Deliverables, sequence, timeline and price are set before work starts. Changes are quoted, not absorbed silently.</p></div>
+      <div class="card reveal"><div class="card__top"><span class="card__num">03</span></div><h3 class="h3 card__title">Build in small, testable steps</h3><p>You see progress early. Nothing important is revealed for the first time at the end.</p></div>
+      <div class="card reveal"><div class="card__top"><span class="card__num">04</span></div><h3 class="h3 card__title">Hand over properly</h3><p>Files, access, notes and a walkthrough. If you want to take it in-house, you can.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section section--ink">
+<section class="section showcase">
   <div class="wrap">
-    <div class="split">
+    <div class="split split--visual">
       <div class="stack">
         <p class="kicker"><b>07</b> Long-term vision</p>
         <h2 class="h2">From services to products.</h2>
-      </div>
-      <div class="stack">
         <p class="body-lg">TRL is deliberately starting as a service brand. Client work funds the next stage: digital products, tools and platforms that make the same value available to people who cannot hire anyone yet.</p>
         <p class="body-lg">Those products are in development, and the site says so. Nothing on this website pretends to be further along than it is.</p>
         <div class="actions mt-m">{linkarrow("See what is in development", "services-ventures.html", light=True)}</div>
+      </div>
+      <div class="feature__media">
+        {art("ventures", "A matte black product prototype with a thin green light ring, on a concrete plinth in a dark studio.", ratio="wide", sizes="(max-width: 1000px) 100vw, 50vw")}
       </div>
     </div>
   </div>
@@ -339,18 +383,22 @@ def about():
 def founder():
     body = f"""
 <section class="phero">
-  <div class="wrap">
+  <div class="wrap wrap--wide">
     <div class="phero__grid">
       <div>
         <p class="kicker"><b>01</b> Founder</p>
         <h1 class="h1" style="margin-top:1rem">{FOUNDER}</h1>
         <p class="lead">Founder of TRL — The Right Lifestyle. Working from {CITY}, building for people who need a practical version of the help usually reserved for bigger companies.</p>
+        <div class="actions mt-m">{btn("Start a project", "contact.html", "ink", ico="arrow")}{btn("WhatsApp", WA_HELLO, "line", ext=True, ico="wa")}</div>
       </div>
-      <div class="phero__aside">
-        <p class="small">Creative direction · Systems · Delivery</p>
-        <p class="small">English and Urdu</p>
-        <p class="small">{WA_HELLO and f'<a href="{WA_HELLO}" target="_blank" rel="noopener">WhatsApp {PHONE_DISPLAY}</a>'}</p>
-        <p class="small"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      <div class="founder-card">
+        <span class="founder-card__mark" aria-hidden="true">RM</span>
+        <div>
+          <p class="founder-card__name">{FOUNDER}</p>
+          <p class="founder-card__role">Founder · Creative direction · Systems · Delivery</p>
+        </div>
+        <p class="founder-card__line">English and Urdu · {CITY}, Pakistan · replies within one working day</p>
+        <div class="actions"><a class="linkarrow linkarrow--light" href="mailto:{EMAIL}">{EMAIL}</a></div>
       </div>
     </div>
   </div>
@@ -376,9 +424,9 @@ def founder():
   <div class="wrap">
     {section_head("03", "Direction", "What the brand is building toward.")}
     <div class="grid grid--3">
-      <div class="card reveal"><div class="card__top"><span class="card__num">01</span></div><h3 class="h3 card__title">Fund the work</h3><p>Client projects are the foundation. Each one is scoped, priced and delivered so both sides know exactly what is being bought.</p></div>
-      <div class="card reveal"><div class="card__top"><span class="card__num">02</span></div><h3 class="h3 card__title">Productise the value</h3><p>Templates, tools and small digital products that deliver the same clarity to people who are not ready to hire anyone.</p></div>
-      <div class="card reveal"><div class="card__top"><span class="card__num">03</span></div><h3 class="h3 card__title">Open the door</h3><p>Make useful knowledge and technology accessible in Pakistan — plainly written, fairly priced, honestly labelled.</p></div>
+      {card("01", "Fund the work", "Client projects are the foundation. Each one is scoped, priced and delivered so both sides know exactly what is being bought.", "services.html", foot="Services", ico="chart")}
+      {card("02", "Productise the value", "Templates, tools and small digital products that deliver the same clarity to people who are not ready to hire anyone.", "services-ventures.html", foot="Ventures", ico="spark")}
+      {card("03", "Open the door", "Make useful knowledge and technology accessible in Pakistan — plainly written, fairly priced, honestly labelled.", "about.html", foot="About", ico="check")}
     </div>
   </div>
 </section>
@@ -386,7 +434,9 @@ def founder():
 <section class="section">
   <div class="wrap">
     <div class="feature">
-      <div class="feature__media">{plate("technology", "Brushed steel and black glass planes meeting at precise angles — a study in precision.", ratio="wide")}</div>
+      <div class="feature__media">
+        {art("hero-studio", "A dark creative studio desk with a glowing laptop and monitor, lit by a soft green accent.", ratio="wide", widths=(1000, 1600), sizes="(max-width: 1000px) 100vw, 50vw")}
+      </div>
       <div class="stack">
         <p class="kicker"><b>04</b> How to work with him</p>
         <h2 class="h2">One person, direct contact, written scope.</h2>
@@ -415,17 +465,19 @@ def who_we_help():
 
     body = f"""
 <section class="phero">
-  <div class="wrap">
+  <div class="wrap wrap--wide">
     <div class="phero__grid">
       <div>
         <p class="kicker"><b>01</b> Who we help</p>
         <h1 class="h1" style="margin-top:1rem">Different starting points. The same need for something that works.</h1>
         <p class="lead">TRL works with individuals, business owners and small teams. The offer changes with the situation; the standard does not.</p>
+        <div class="actions mt-m">{btn("Start a project", "contact.html", "ink", ico="arrow")}</div>
       </div>
       <div class="phero__aside">
-        <p class="small">Six kinds of client</p>
-        <p class="small">Pakistan-wide, remote-first</p>
-        <p class="small">English and Urdu</p>
+        <div>{tag("live")} <span class="small">Technology &amp; systems</span></div>
+        <div>{tag("request")} <span class="small">Creative &amp; business</span></div>
+        <div>{tag("dev")} <span class="small">Digital products</span></div>
+        <p class="small">Pakistan-wide, remote-first · English and Urdu</p>
       </div>
     </div>
   </div>
@@ -438,17 +490,18 @@ def who_we_help():
   </div>
 </section>
 
-<section class="section section--ink">
+<section class="section showcase">
   <div class="wrap">
-    <div class="split">
+    <div class="split split--visual">
       <div class="stack">
         <p class="kicker"><b>03</b> Who it is not for</p>
         <h2 class="h2">Honest exclusions are part of the service.</h2>
-      </div>
-      <div class="stack">
         <p class="body-lg">TRL is not the right choice if you need a large agency with a media budget, a 24/7 support desk, or a guaranteed ranking on Google. Those are different businesses.</p>
         <p class="body-lg">It is also not the right choice if the plan is to launch fast and fix everything later. The work is deliberately finished before it is called finished.</p>
         <div class="actions mt-m">{linkarrow("See the services in detail", "services.html", light=True)}</div>
+      </div>
+      <div class="feature__media">
+        {art("creative", "A brand identity kit with printed cards, swatches and embossed paper.", ratio="wide", sizes="(max-width: 1000px) 100vw, 50vw")}
       </div>
     </div>
   </div>
