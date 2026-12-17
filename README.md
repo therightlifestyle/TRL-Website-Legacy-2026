@@ -1,85 +1,88 @@
 <p align="center">
-  <img src="trl-profile-banner.gif" alt="Animated TRL banner showing a sample business workflow; illustrative, not live client data." width="100%">
+  <a href="https://therightlifestyle.github.io/TheRightLifestyle/">
+    <img src="trl-banner.svg" alt="TRL — The Right Lifestyle. Ideas deserve execution." width="100%">
+  </a>
 </p>
 
-<p align="center"><strong>Founder-led business systems &amp; practical automation · Rawalpindi, Pakistan</strong></p>
+<p align="center"><strong>A creative and technology brand · Rawalpindi, Pakistan</strong></p>
 
 <p align="center">
-  <a href="https://therightlifestyle.github.io/TheRightLifestyle/">🌐 Website</a>
+  <a href="https://therightlifestyle.github.io/TheRightLifestyle/">Website</a>
   &nbsp;·&nbsp;
   <a href="https://therightlifestyle.github.io/TheRightLifestyle/services.html">Services</a>
   &nbsp;·&nbsp;
+  <a href="https://therightlifestyle.github.io/TheRightLifestyle/projects.html">Work</a>
+  &nbsp;·&nbsp;
   <a href="https://therightlifestyle.github.io/TheRightLifestyle/pricing.html">Pricing</a>
   &nbsp;·&nbsp;
-  <a href="https://wa.me/923190091457">💬 WhatsApp</a>
+  <a href="https://wa.me/923190091457">WhatsApp</a>
   &nbsp;·&nbsp;
-  <a href="mailto:officialtrlservice@gmail.com">✉️ Email</a>
+  <a href="mailto:officialtrlservice@gmail.com">Email</a>
 </p>
 
 ---
 
-## Meet the founder
+## What TRL is
 
-<p align="center">
-  <img src="trl-founder-card.png" alt="Founder card for Rashid Muhammad Amir, founder of TRL in Rawalpindi, Pakistan." width="100%">
-</p>
+TRL sits where **business thinking, creative work and technology** meet — because most real problems need all three. A brand identity without a business model is decoration. A website without a next step is a brochure. Automation without an understanding of the process just moves the mess faster.
 
-I’m **Rashid Muhammad Amir**, founder of **TRL — The Right Lifestyle**. I help business owners spend less time answering the same messages, re-entering orders, and chasing follow-ups. We map the real workflow first, then build a practical system only where it helps.
+So the work starts with the situation, not the deliverable.
 
-**Kaam aap ka, system hamara.**
+**Ideas deserve execution.**
 
-## What TRL builds
+## The four areas of work
 
-<p align="center">
-  <img src="trl-services.png" alt="TRL service areas: messages and leads, orders and bookings, and admin and visibility." width="100%">
-</p>
+| Area | What it covers | Status |
+|---|---|---|
+| **Business** | Guidance, setup support, strategy, operational improvement | By request |
+| **Creative** | Brand identity, visual design, content, creative direction | By request |
+| **Technology** | Websites, automation, AI, internal systems, audits | **Available now** |
+| **Ventures** | Digital products, tools, platforms | In development |
 
-- **Messages &amp; leads:** WhatsApp replies, enquiry capture, English and Roman Urdu FAQ support, and thoughtful follow-up.
-- **Orders &amp; bookings:** order capture, COD confirmation, appointment flows, reminders, and delivery updates.
-- **Admin &amp; visibility:** invoices, Google Sheets operations, simple dashboards, and useful summaries.
-- **AI assistance:** routine answers with a human hand-off for sensitive or uncertain cases.
+Every service on the site carries one of three labels — *available now*, *by request* or *in development* — so nothing is presented as purchasable before it can actually be delivered.
 
-**Tools where useful:** WhatsApp Business · Google Sheets · n8n · AI. The choice starts with the business workflow, not the tool.
+## Published offers
 
-## An illustrative workflow
+- **Systems Audit — PKR 1,500** (founding price; PKR 3,000 standard). A one-page Systems Map, written findings and a priority list, delivered in 3–5 working days.
+- **Website / System Build — from PKR 15,000** (founding price; PKR 25,000 standard). Fixed scope, quoted in writing, 50 / 50 payment split.
+- **Care Plan — PKR 3,000–5,000 / month.** In development. Not sold, no waiting list, no charge.
 
-<p align="center">
-  <img src="trl-workflow.svg" alt="Illustrative flow: customer enquiry, capture, automation, and human hand-off. This is not a live client system." width="100%">
-</p>
-
-This is a demo of the process—not a customer result or live client data.
-
-## How I work
-
-<p align="center">
-  <img src="trl-process.png" alt="Four TRL steps: audit, map, build, and hand over." width="100%">
-</p>
-
-The live site currently lists a **PKR 1,500 Systems Audit** (then PKR 3,000) and a **PKR 15,000 founding System Build** (then from PKR 25,000). Founding prices apply to the first 50 clients; the full audit fee is credited to a build started within 14 days. See the [live pricing page](https://therightlifestyle.github.io/TheRightLifestyle/pricing.html) for current details.
+Founding prices apply to the first 50 clients. Current details live on the [pricing page](https://therightlifestyle.github.io/TheRightLifestyle/pricing.html).
 
 ## Honest by default
 
-- Scope, price, and timing are agreed in writing before a build starts.
-- You keep your accounts, data, access, and documentation; no lock-in.
-- Passwords do not go in chats or files.
-- No spam or unsolicited bulk messages.
-- No invented testimonials, client counts, or savings claims.
-- If automation will not help, I’ll say so.
+- No invented clients, testimonials, awards, statistics or revenue figures.
+- No Google rankings or sales outcomes are promised.
+- The contact form stores nothing: it assembles a message in the browser and hands it to WhatsApp or your email app.
+- No analytics, no advertising scripts, no cookies, no third-party requests.
+- The work page labels every entry as *live*, *demonstration* or *template*.
 
-## Website source &amp; project guide
+## Repository
 
-This repository contains the official TRL website: hand-written HTML, CSS, and JavaScript, with a small Python page builder.
+| Path | Purpose |
+|---|---|
+| `tools/build.py` | Build entry point — renders every page from one source of truth |
+| `tools/trlsite/config.py` | Brand, contact, price and navigation constants |
+| `tools/trlsite/ui.py` | Shared chrome and components (head, header, footer, buttons, plates) |
+| `tools/trlsite/pages/` | Page content, grouped by intent |
+| `assets/css/style.css` | Design system: tokens, typography, layout, components, responsive rules |
+| `assets/js/main.js` | Mobile menu, scroll reveals, enquiry form (progressive enhancement only) |
+| `assets/fonts/`, `assets/img/` | Self-hosted typefaces and optimised plates (WebP + JPEG) |
+| `docs/` | Development notes, templates and delivery evidence |
 
-- [Development guide](DEVELOPMENT.md) — build, local preview, quality checks, and publishing.
-- [Project map](docs/PROJECT-MAP.md) — source files, generated pages, assets, and deployment.
+```bash
+python3 tools/build.py      # regenerate all 17 pages + sitemap, robots, manifest
+python3 -m http.server 8080 # preview at http://localhost:8080
+```
 
-## Let’s talk
+Built with plain HTML, CSS and JavaScript — no framework, no build toolchain beyond Python 3. See [DEVELOPMENT.md](DEVELOPMENT.md) for the guide and [CHANGELOG.md](CHANGELOG.md) for release history.
 
-- **Website:** [The Right Lifestyle](https://therightlifestyle.github.io/TheRightLifestyle/)
-- **WhatsApp:** [+92 319 0091457](https://wa.me/923190091457)
-- **Email:** [officialtrlservice@gmail.com](mailto:officialtrlservice@gmail.com)
-- **Instagram:** [@the.right.lifestyle](https://www.instagram.com/the.right.lifestyle/)
-- **TikTok:** [@the.right.lifestyle](https://www.tiktok.com/@the.right.lifestyle)
-- **Based in:** Rawalpindi, Pakistan · serving businesses across Pakistan online; in person in Rawalpindi/Islamabad.
+## Contact
 
-<p align="center"><strong>Let’s make everyday business lighter. 🤝</strong><br><sub>© 2026 Rashid Muhammad Amir · TRL — The Right Lifestyle</sub></p>
+**Rashid Muhammad** — founder
+WhatsApp [+92 319 0091457](https://wa.me/923190091457) · [officialtrlservice@gmail.com](mailto:officialtrlservice@gmail.com)
+Every day, 10am–10pm PKT
+
+---
+
+<sub>TRL — The Right Lifestyle · Rawalpindi, Punjab, Pakistan. This repository contains the public website; it holds no client data.</sub>

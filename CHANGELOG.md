@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-17 · v6.0.0 — Complete brand and website transformation
+- Rebuilt the brand around a clear positioning: a creative and technology brand across business, creative, technology and digital ventures. New line: **Ideas deserve execution.**
+- New design system: monochrome editorial palette (ink, paper, silver, warm canvas) with a single restrained accent (TRL green). New typography scale, oversized display type, hairline rules, numbered sections, and a full component library in `assets/css/style.css`.
+- New architecture: 17 pages. Home rebuilt with 13 sections; new **Projects**, **Founder**, and four **service detail** pages (Business, Creative, Technology, Ventures); About, Services, How we work, Pricing, Who we help, FAQ, Contact, Privacy, Terms and 404 rewritten from scratch.
+- Every service now carries an honest status label — *available now*, *by request* or *in development* — including a Ventures page that states plainly that nothing on it is for sale.
+- Pricing preserved and clarified: Systems Audit PKR 1,500 (founding), builds from PKR 15,000 (founding), Care Plan in development with no charge taken.
+- Rebuilt the generator as a small package (`tools/build.py` + `tools/trlsite/`): one source of truth for pages, chrome and constants. Fixes the Python 3.11 syntax error in the old single-file builder.
+- New optimised monochrome imagery: four editorial plates in WebP and JPEG at two widths, lazy-loaded with explicit dimensions. New favicon, 192/512 app icons and Open Graph card. Removed seven obsolete brand-art files (including a 2.99 MB GIF), cutting the working tree by roughly 60%.
+- Accessibility: WCAG 2.1/2.2 AA target. Zero axe-core violations across all 17 pages at desktop and mobile; single `h1` per page, no heading-level skips, visible focus rings, labelled form fields, keyboard-trap-free mobile menu with Escape and focus return, `prefers-reduced-motion` support.
+- Honest contact flow: the enquiry form assembles a WhatsApp or email message in the browser and stores nothing. No analytics, no cookies, no third-party requests. Privacy policy rewritten to match exactly.
+- SEO: unique titles and descriptions, canonicals, Open Graph and Twitter cards, JSON-LD (Organization, WebSite, Service, Person, FAQPage), 16-URL sitemap, robots.txt, `noindex` 404.
+- Removed the previous single-offer, green-and-cream presentation and all references to it; the site no longer describes TRL only as an automation studio.
+
 ## Unreleased — 2026-10-04 · Premium redesign, trust, and performance
 - Rebuilt the homepage hierarchy around the founder-led offer, an explicitly illustrative workflow, clear next steps, and published pricing—without fabricated client proof or availability claims.
 - Replaced the blue/cyan styling with an original forest-green and warm-neutral design system aligned to TRL’s existing cover art; redesigned shared navigation, content sections, service/pricing cards, forms, footer, and mobile layouts.
