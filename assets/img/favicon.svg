@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TRL">
-  <rect x="2" y="2" width="60" height="60" rx="17" fill="#103a29"/>
-  <rect x="13" y="13" width="38" height="2" rx="1" fill="#79a987"/>
-  <text x="32" y="41" fill="#f3f5ed" font-family="DejaVu Sans,Arial,Helvetica,sans-serif" font-size="19" font-weight="700" letter-spacing=".35" text-anchor="middle">TRL</text>
-  <circle cx="51" cy="51" r="3" fill="#9cccaa"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="The Right Lifestyle">
+  <rect width="64" height="64" fill="#0c0c0c"/>
+  <path d="M64 8v20L28 64H8z" fill="#f6f5f0"/>
+  <rect x="0" y="58" width="64" height="6" fill="#1c5f42"/>
 </svg>
