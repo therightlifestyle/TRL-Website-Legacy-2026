@@ -1,9 +1,8 @@
 """Services: the overview page and the four area detail pages."""
-from ..config import STATUS
+from ..config import STATUS, WA_HELLO, WA_SERVICE
 
 STATUS_LABEL = {k: v[0] for k, v in STATUS.items()}
 STATUS_CLASS = {k: v[1] for k, v in STATUS.items()}
-from ..config import AUDIT, BUILD, BUILD_AFTER, AUDIT_AFTER, WA_AUDIT, WA_BUILD, WA_SERVICE
 from ..ui import (
     area_card, art, bullets, btn, card, cta_panel, deflist, facts, linkarrow,
     plate, rows, section_head, stats, steps, tag,
@@ -67,7 +66,8 @@ def _detail(cfg):
         <div class="actions mt-m">{btn(cfg["cta"], cfg["cta_href"], "ink", ext=cfg.get("cta_ext", False))}</div>
       </div>
       <div class="stack">
-        <h3 class="h3">Scope</h3>
+        <h3 class="h3">Possible scope</h3>
+        <p class="small">The final scope is tailored to your requirements and agreed in writing before work begins.</p>
         {scope}
       </div>
     </div>
@@ -76,7 +76,7 @@ def _detail(cfg):
 
 <section class="section">
   <div class="wrap">
-    {section_head("04", "Deliverables", "What you actually receive.")}
+    {section_head("04", "Possible deliverables", "Defined for your project in the proposal.")}
     <div class="grid grid--2">
       <div>{deliverables}</div>
       <div class="stack">
@@ -96,7 +96,7 @@ def _detail(cfg):
 
 {cfg["examples"]}
 
-{cta_panel(cfg["cta_title"], cfg["cta_text"], (cfg["cta"], cfg["cta_href"], cfg.get("cta_ext", False)), ("Ask a question", "contact.html"))}
+{cta_panel(cfg["cta_title"], cfg["cta_text"], (cfg["cta"], cfg["cta_href"], cfg.get("cta_ext", False)), ("Start a Free Conversation", "contact.html"))}
 """
 
 
@@ -117,7 +117,7 @@ def services():
         <p class="kicker"><b>01</b> Services</p>
         <h1 class="h1" style="margin-top:1rem">What TRL does — grouped, explained, and honestly labelled.</h1>
         <p class="lead">Four areas of work. Inside each one every service says what it is, who it helps, what you receive and how to start.</p>
-        <div class="actions mt-m">{btn("Start a project", "contact.html", "ink", ico="arrow")}{btn("See pricing", "pricing.html", "line")}</div>
+        <div class="actions mt-m">{btn("Start a Free Conversation", "contact.html", "ink", ico="arrow")}{btn("How pricing works", "pricing.html", "line")}</div>
       </div>
       <figure class="phero__visual">
         <img src="assets/img/art-technology-1400.jpg" srcset="assets/img/art-technology-800.jpg 800w, assets/img/art-technology-1400.jpg 1400w"
@@ -164,21 +164,20 @@ def services():
     <div class="split">
       <div class="stack">
         <p class="kicker"><b>05</b> Not sure which area</p>
-        <h2 class="h2">Start with the audit.</h2>
-        <p class="body-lg">If the problem is “we are busy but nothing is moving”, a Systems Audit is the cheapest way to find out what is actually happening. It is a written map of your process and a short list of what to fix first — useful whether or not you hire TRL afterwards.</p>
-        <div class="actions mt-m">{btn("See how the audit works", "pricing.html#audit")}{linkarrow("See pricing", "pricing.html")}</div>
+        <h2 class="h2">Start with your requirements.</h2>
+        <p class="body-lg">If something is not moving, tell us what is happening. We will discuss the situation first, then recommend an approach and prepare a tailored proposal. A process map, audit or other assessment is only included if it is agreed as paid project work.</p>
+        <div class="actions mt-m">{btn("Start a Free Conversation", WA_HELLO, "ink", ext=True, ico="wa")}{linkarrow("How pricing works", "pricing.html")}</div>
       </div>
-      <div class="audit-card reveal">
-        <p class="audit-card__label">Systems Audit</p>
-        <p class="audit-card__price">PKR {AUDIT}</p>
-        <p class="audit-card__meta">Founding price · PKR {AUDIT_AFTER} standard</p>
-        {facts([("Deliverable", "One page: process map and fix list"), ("Delivery", "3–5 working days"), ("Use", "Yours to keep, hire or not")])}
+      <div class="contact-panel">
+        <p class="kicker"><b>01</b> Free to start</p>
+        <h3 class="h3">Discussion first. Decisions together.</h3>
+        {facts([("Initial discussion", "Free — no consultation charge"), ("Next step", "A tailored written proposal if there is a fit"), ("Before work", "Scope, fixed price and terms agreed in writing")])}
       </div>
     </div>
   </div>
 </section>
 
-{cta_panel("Tell us the problem, not the solution.", "Describe what is not working. We will suggest the smallest useful intervention — even if that means a service outside the ones listed here.", ("Start a project", "contact.html"), ("See how we work", "how-it-works.html"))}
+{cta_panel("Tell us the problem, not the solution.", "Describe what is not working. We will suggest the smallest useful intervention — even if that means a service outside the ones listed here.", ("Start a Free Conversation", "contact.html"), ("See how we work", "how-it-works.html"))}
 """
     return body
 
@@ -193,7 +192,7 @@ def services_business():
         "status": "request",
         "aside": "Accepted by request. Best suited to individuals and small businesses at the start or at a stuck point.",
         "start_note": "Quoted per engagement after a first conversation. No charge for the initial fit check.",
-        "cta": "Discuss a project",
+        "cta": "Start a Free Conversation",
         "cta_href": "contact.html",
         "problem_title": "Ambition is not the missing piece. Structure is.",
         "problem": (
@@ -220,8 +219,8 @@ def services_business():
             ("Follow-up session", "One call to work through objections or changes."),
         ],
         "timeline": [
-            ("First response", "Same working day"),
-            ("Typical engagement", "1–2 weeks"),
+            ("Timeline", "Set out in the written proposal"),
+            ("Timeline", "Tailored to the agreed scope and stated in the proposal"),
             ("Delivery", "Written plan plus a call"),
         ],
         "process": [
@@ -270,7 +269,7 @@ def services_creative():
         "status": "request",
         "aside": "Accepted by request. Most useful alongside a website project or a launch.",
         "start_note": "Quoted per scope. A single-asset request is welcome; a full identity is a project.",
-        "cta": "Discuss a brief",
+        "cta": "Start a Free Conversation",
         "cta_href": "contact.html",
         "problem_title": "A good business with a forgettable surface loses work it never hears about.",
         "problem": (
@@ -297,9 +296,9 @@ def services_creative():
             ("Source files and ownership", "Transferred to you on final payment."),
         ],
         "timeline": [
-            ("First response", "Same working day"),
-            ("Typical identity", "2–4 weeks"),
-            ("Single assets", "3–7 days, depending on queue"),
+            ("Timeline", "Set out in the written proposal"),
+            ("Identity project", "Timing agreed in the written proposal"),
+            ("Individual deliverables", "Scope and timing agreed in the written proposal"),
         ],
         "process": [
             ("Brief", "What the business does, who it speaks to and what is wrong with the current look."),
@@ -345,10 +344,10 @@ def services_technology():
         "title": "Websites, automation, AI and the systems behind the work.",
         "lead": "The area TRL delivers most often: a site that explains the business, and the small systems that stop routine work from eating the week.",
         "status": "live",
-        "aside": "Available now. Fixed-scope website builds start at PKR " + BUILD + ".",
-        "start_note": "Every engagement begins with a written scope and a 50/50 payment split.",
-        "cta": "Start a project",
-        "cta_href": WA_BUILD,
+        "aside": "Technology projects are scoped to your requirements; the agreed price is stated before work begins.",
+        "start_note": "Start with a free discussion. Scope and payment schedule are agreed in the proposal.",
+        "cta": "Start a Free Conversation",
+        "cta_href": WA_HELLO,
         "cta_ext": True,
         "problem_title": "The website is out of date and the operation runs on memory.",
         "problem": (
@@ -372,20 +371,20 @@ def services_technology():
             ("The live website", "Built, tested, deployed and documented."),
             ("Automation flows", "Configured, tested with real scenarios, with a plain-language diagram."),
             ("Handover pack", "Access, files, source, and a walkthrough recording or call."),
-            ("Support window", "A fixed period after launch for defects, included in scope."),
+            ("Support", "Any support included is specified in the proposal."),
         ],
         "timeline": [
-            ("First response", "Same working day"),
-            ("Website build", "Typically 1–3 weeks"),
-            ("Automation flow", "3–10 days per flow"),
-            ("Audit", "3–5 working days"),
+            ("Timeline", "Set out in the written proposal"),
+            ("Website work", "Timeline agreed in the proposal"),
+            ("Automation work", "Timeline agreed in the proposal"),
+            ("Assessment", "Only if included in an agreed scope"),
         ],
         "process": [
-            ("Audit or discovery", "Map what happens now and where the time goes."),
-            ("Scope and quote", "A written list of what will be built, what it costs and when."),
+            ("Requirements discussion", "Understand the goals, constraints and current situation."),
+            ("Proposal", "Written scope, deliverables, timeline, fixed price, payment schedule and exclusions."),
             ("Build", "Design and development in visible steps, on a staging link."),
             ("Test", "Devices, keyboard, screen reader basics, links, forms, speed."),
-            ("Launch and handover", "Deployment, documentation, walkthrough and support window."),
+            ("Delivery and handover", "Completed work and handover as set out in the approved proposal."),
         ],
         "plate": "technology",
         "plate_alt": "Brushed steel and black glass meeting at precise angles — a study in precision.",
@@ -405,10 +404,10 @@ def services_technology():
     </div>
   </div>
 </section>""",
-        "cta_title": "Start with a site, or start with the audit.",
-        "cta_text": f"Website builds start at PKR {BUILD} (founding price; PKR {BUILD_AFTER} standard). The audit is PKR {AUDIT} and tells you what to fix first.",
+        "cta_title": "Start with a free conversation.",
+        "cta_text": "Tell us what you need. We will understand the requirements and prepare a tailored written proposal with the scope, deliverables, timeline, fixed price, payment schedule and exclusions before any work begins.",
         "related": [
-            ("Pricing and ways to start", "pricing.html"),
+            ("Pricing & how we work", "pricing.html"),
             ("How we work", "how-it-works.html"),
             ("Who we help", "who-we-help.html"),
         ],
@@ -426,7 +425,7 @@ def services_ventures():
         <p class="kicker"><b>02</b> Services · Digital products &amp; ventures</p>
         <h1 class="h1" style="margin-top:1rem">Digital products, tools and platforms — in development.</h1>
         <p class="lead">The long-term half of TRL: products that make the same clarity available to people who are not ready to hire anyone yet.</p>
-        <div class="actions mt-m">{btn("Talk about a custom project", "contact.html", "ink", ico="arrow")}{btn("See what is available now", "services-technology.html", "line")}</div>
+        <div class="actions mt-m">{btn("Start a Free Conversation", "contact.html", "ink", ico="arrow")}{btn("See what is available now", "services-technology.html", "line")}</div>
         <p class="small mt-m">Nothing on this page is for sale. No prices, no dates and no waiting list — only the direction.</p>
       </div>
       <figure class="phero__visual">
@@ -475,7 +474,7 @@ def services_ventures():
       </div>
       <div class="stack">
         <p class="body-lg">Websites, automation, audits, identity work and business guidance are available today. If you want something from the product direction as a custom build, that is a conversation worth having — it may also become the reference for the product.</p>
-        <div class="actions mt-m">{btn("Explore services", "services.html", "light")}{btn("Start a project", "contact.html", "outline-light")}</div>
+        <div class="actions mt-m">{btn("Explore services", "services.html", "light")}{btn("Start a Free Conversation", "contact.html", "outline-light")}</div>
       </div>
     </div>
   </div>

@@ -9,11 +9,11 @@ Everything in the root that ends in `.html` is build output; everything in
 | Path | Role | Edit guidance |
 |---|---|---|
 | `tools/build.py` | Page registry and build entry point | Add a page by appending one row to `PAGES`, then rebuild. |
-| `tools/trlsite/config.py` | Brand, contact, prices, navigation, WhatsApp message templates | The only place public facts should be declared. |
+| `tools/trlsite/config.py` | Brand, contact, free-discussion messaging, navigation, WhatsApp/email enquiry templates | The only place public facts should be declared. |
 | `tools/trlsite/ui.py` | Page shell (`page`, `header`, `footer`) and components (`btn`, `card`, `art`, `area_card`, `pcard`, `rows`, `steps`, `faq`, `deflist`, `facts`, `cta_panel`) | Change a component once and every page follows. |
 | `tools/trlsite/pages/core.py` | Home, About, Founder, Who we help | Long-form brand copy. |
 | `tools/trlsite/pages/services.py` | Services overview and the four area detail pages (shared `_detail` layout) | Service status labels come from `STATUS` in `config.py`. |
-| `tools/trlsite/pages/work.py` | Projects, How we work, Pricing | Offers and payment facts come from `config.py`. |
+| `tools/trlsite/pages/work.py` | Projects, How we work, Pricing | Proposal-first pricing and payment arrangements are described in the source; no fixed package prices are published. |
 | `tools/trlsite/pages/support.py` | FAQ (with FAQPage schema) and Contact | The form is client-side only; do not add a backend without updating Privacy. |
 | `tools/trlsite/pages/legal.py` | Privacy, Terms, 404 | Update `LEGAL_UPDATED` in `config.py` when the text changes. |
 

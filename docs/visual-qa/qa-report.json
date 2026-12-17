@@ -1,0 +1,38 @@
+{
+  "pageCount": 17,
+  "axe": [],
+  "overflow": [],
+  "brokenLinks": [],
+  "brokenAnchors": [],
+  "brokenImages": [],
+  "console": [],
+  "headings": [],
+  "metadata": [],
+  "jsonld": [],
+  "pricingAudit": {
+    "checkedFiles": 37
+  },
+  "interaction": {
+    "firstTab": {
+      "text": "Skip to content",
+      "outline": "rgb(28, 95, 66) solid 2px"
+    },
+    "menuOpen": {
+      "open": true,
+      "expanded": "true",
+      "locked": true,
+      "focusInside": true
+    },
+    "menuEsc": {
+      "closed": true,
+      "unlocked": true,
+      "focusRestored": true
+    },
+    "emptyForm": {
+      "opened": null,
+      "status": "Please fill in your name, the area this is about, and a short description."
+    },
+    "waMessage": "https://wa.me/923190091457?text=Hi%20Rashid%2C%20I%20would%20like%20to%20start%20with%20a%20free%20initial%20conversation%20about%20my%20project.%0AI%20understand%20any%20paid%20work%20will%20be%20described%20in%20a%20written%20proposal%20with%20scope%2C%20deliverables%2C%20timeline%2C%20fixed%20price%2C%20payment%20schedule%20and%20exclusions%2C%20and%20will%20only%20begin%20after%20I%20approve%20it.%0A%0AName%3A%20QA%0AAbout%3A%20Business%20%E2%80%94%20guidance%2C%20setup%2C%20strategy%0A%0AI%20would%20like%20to%20discuss%20a%20website%20project.",
+    "mailto": "mailto:officialtrlservice@gmail.com?subject=Start%20a%20free%20conversation%20with%20TRL&body=Hi%20Rashid%2C%0A%0AI%20would%20like%20to%20start%20with%20a%20free%20conversation%20about%20a%20project.%20Before%20any%20paid%20work%20begins%2C%20I%20understand%20I%20will%20receive%20a%20written%20proposal%20stating%20the%20scope%2C%20deliverables%2C%20timeline%2C%20fixed%20price%2C%20payment%20schedule%20and%20exclusions.%0A%0AHere%20is%20what%20I%20have%20in%20mind%3A%0A"
+  }
+}

@@ -1,6 +1,6 @@
 # V2 — visual redesign review
 
-**Status:** review build; not merged. This pass responds to the rejected minimal/editorial treatment with a more visual, layered direction: photographic art, stronger green accents, dark studio hero, overlapping device mockups, service-area imagery, and contrasting section bands.
+**Status:** historical visual pass, merged as PR #3. These screenshots predate the current pricing strategy; do not treat their pricing-page copy as current. This pass responds to the rejected minimal/editorial treatment with a more visual, layered direction: photographic art, stronger green accents, dark studio hero, overlapping device mockups, service-area imagery, and contrasting section bands.
 
 ## Screenshots
 
@@ -41,4 +41,4 @@ Desktop captures are 1440 px wide; mobile captures are 390 CSS px at 2× density
 - Contact form: empty-submit validation works; valid WhatsApp URL is assembled; no form data is stored by the page.
 - First keyboard Tab reaches the skip link with a visible 2 px focus outline.
 
-The screenshots and measurements describe the unmerged branch only; the live site remains unchanged until a separate merge decision.
+The screenshots and measurements describe the visual pass as it existed at the time of capture. Current pricing and process copy is maintained in the active site sources and generated pages.

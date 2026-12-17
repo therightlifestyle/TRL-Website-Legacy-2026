@@ -1626,7 +1626,7 @@ a.rowlink:hover .rowlink__arrow { color: var(--accent); }
   .phero__aside { box-shadow: none; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 939px) {
   .nav { display: none; }
   .masthead__cta { display: none; }
   .menu-toggle { display: flex; }

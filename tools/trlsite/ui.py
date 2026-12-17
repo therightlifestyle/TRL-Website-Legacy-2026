@@ -8,7 +8,7 @@ import html as _html
 
 from .config import (
     ABBR, BASE, BRAND, CITY, EMAIL, FOOTER_COLS, HOURS, IG, NAV, OG_IMAGE,
-    PHONE_DISPLAY, SITE_NAME, TT, WA_HELLO, COUNTRY, STATUS,
+    PHONE_DISPLAY, SITE_NAME, TT, WA_HELLO, MAIL_HELLO, COUNTRY, STATUS,
 )
 
 
@@ -287,7 +287,7 @@ def header(current):
     <nav class="nav" aria-label="Primary">
       <ul>{items}</ul>
     </nav>
-    <a class="btn btn--ink btn--sm masthead__cta" href="contact.html">Start a project</a>
+    <a class="btn btn--ink btn--sm masthead__cta" href="contact.html">Start a Free Conversation</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
       <span class="sr-only">Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
     </button>
@@ -303,7 +303,7 @@ def header(current):
   </ul>
   <div class="menu__foot">
     <a href="{WA_HELLO}" target="_blank" rel="noopener">WhatsApp {PHONE_DISPLAY}</a>
-    <a href="mailto:{EMAIL}">{EMAIL}</a>
+    <a href="{MAIL_HELLO}">{EMAIL}</a>
     <span>{HOURS}</span>
   </div>
 </div>"""
@@ -317,7 +317,7 @@ def footer():
     cols += (
         '<div class="footer__col"><h2>Contact</h2><ul>'
         f'<li><a href="{WA_HELLO}" target="_blank" rel="noopener">WhatsApp</a></li>'
-        f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>'
+        f'<li><a href="{MAIL_HELLO}">{EMAIL}</a></li>'
         f'<li><a href="contact.html">Project enquiry</a></li>'
         f'<li><a href="{IG}" target="_blank" rel="noopener">Instagram</a> · '
         f'<a href="{TT}" target="_blank" rel="noopener">TikTok</a></li>'

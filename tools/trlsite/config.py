@@ -1,8 +1,9 @@
 """Single source of truth for brand, contact and offer settings.
 
-Everything the site publishes — prices, phone numbers, URLs, the founder's
-name — is declared here and nowhere else. Change a value once, rebuild, and
-every page follows.
+Public brand and contact facts, pricing approach, phone numbers, URLs and
+shared enquiry messaging are declared here. Change a value once, rebuild, and
+every page follows. Sensitive identity details are retained only for internal
+accounting/legal use and are not included in public offers.
 """
 from urllib.parse import quote
 
@@ -37,13 +38,16 @@ HOURS = "Every day, 10am–10pm PKT"
 IG = "https://www.instagram.com/the.right.lifestyle/"
 TT = "https://www.tiktok.com/@the.right.lifestyle"
 
-# ── Offers (confirmed with the founder) ─────────────────────────────────────
-AUDIT = "1,500"
-AUDIT_AFTER = "3,000"
-BUILD = "15,000"
-BUILD_AFTER = "25,000"
-CARE = "3,000–5,000"
-FOUNDING_CLIENTS = 50
+# ── Public pricing approach ─────────────────────────────────────────────────
+# The first conversation is free; project work is never free by implication.
+FREE_DISCUSSION = "The initial conversation is free and carries no obligation."
+PROPOSAL_PROMISE = (
+    "Before paid work begins, both sides agree in writing on the scope, "
+    "deliverables, timeline, fixed project price, payment schedule and exclusions."
+)
+
+# Internal/legal identity records are retained; these are not public price offers.
+FOUNDER_LEGAL = "Rashid Muhammad Amir"   # as it appears on payment records
 EASYPAISA_NAME = FOUNDER_LEGAL
 LEGAL_UPDATED = "17 December 2026"
 
@@ -61,20 +65,25 @@ def wa(text: str) -> str:
 
 
 WA_HELLO = wa(
-    "Assalam o Alaikum Rashid, I found The Right Lifestyle website. "
-    "I'd like to talk about a project. Here is what I have in mind: "
+    "Assalam o Alaikum Rashid, I would like to start with a free conversation "
+    "about my project. I understand paid work is proposed in writing — with "
+    "scope, deliverables, timeline, fixed price, payment schedule and exclusions "
+    "— and starts only after I approve it. Here is what I have in mind: "
 )
-WA_AUDIT = wa(
-    f"Hi Rashid, I'd like to book the Systems Audit (PKR {AUDIT} founding price). "
-    "My business is: "
+MAIL_HELLO = (
+    "mailto:" + EMAIL
+    + "?subject=" + quote("Start a free conversation with TRL", safe="")
+    + "&body=" + quote(
+        "Hi Rashid,\n\nI would like to start with a free conversation about a project. "
+        "Before any paid work begins, I understand I will receive a written proposal "
+        "stating the scope, deliverables, timeline, fixed price, payment schedule and exclusions.\n\n"
+        "Here is what I have in mind:\n",
+        safe="",
+    )
 )
-WA_BUILD = wa(
-    f"Hi Rashid, I'm interested in a System Build (PKR {BUILD} founding price). "
-    "My business is: "
-)
-WA_CARE = wa("Hi Rashid, please add me to the Care Plan waitlist. My business is: ")
 WA_SERVICE = wa(
-    "Hi Rashid, I'd like to ask about a service. The area I'm interested in is: "
+    "Hi Rashid, I would like to discuss a service and start with a free initial conversation. "
+    "Please help me understand the right scope and proposal for my needs. The area I am interested in is: "
 )
 
 # ── Navigation ──────────────────────────────────────────────────────────────
@@ -92,7 +101,7 @@ FOOTER_COLS = [
         ("services.html", "Services"),
         ("projects.html", "Selected work"),
         ("how-it-works.html", "How we work"),
-        ("pricing.html", "Pricing & ways to start"),
+        ("pricing.html", "Pricing & how we work"),
     ]),
     ("Brand", [
         ("about.html", "About TRL"),

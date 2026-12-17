@@ -1,8 +1,15 @@
 # Changelog
 
-## Unreleased — 2026-12-17 · V2 visual redesign (review build)
+## Unreleased — 2026-12-17 · Free-discussion pricing strategy & final quality control
+- Replaced public package pricing with a free initial discussion followed by requirements discovery and a tailored written proposal.
+- Removed the Systems Audit and website-build price points, founding-price language, default payment split, and implied package terms from all current customer-facing pages, source, metadata and structured data. Earlier price details remain only in the historical release record and archived review artifacts.
+- The proposal now explicitly covers scope, deliverables, timeline, fixed project price, payment schedule, exclusions and known third-party costs; neither paid work nor extra costs begin without written approval.
+- Updated WhatsApp, prefilled email and enquiry-form messages to communicate the free-first, proposal-before-work approach and clarified that the free discussion is not free research, audits, design, development or delivery.
+- Refined current favicon/app-icon geometry to match the TRL monogram used by the site header; final cross-page visual and accessibility checks are in progress.
+
+## Historical visual pass — 2026-12-17 · V2 redesign (merged as PR #3)
 - Responded to rejection of the minimal/editorial v6 visual result with a more layered, photographic direction: dark studio hero, overlapping browser/phone stage, alternating paper/canvas/ink surfaces, art-led service tiles and stronger green accents.
-- Reworked all 17 generated pages while retaining the established positioning, accurate service statuses and pricing, and the local-only WhatsApp/email enquiry flow.
+- Reworked all 17 generated pages while retaining the established positioning, accurate service statuses and then-current published pricing, and the local-only WhatsApp/email enquiry flow.
 - Added seven custom image families in optimised WebP/JPEG sizes; used real local site captures inside the hero device mockups.
 - Improved mobile hero composition, service-detail media captions, row navigation, audit pricing panel, menu transitions and reduced-motion-compatible reveal staggering.
 - Accessibility and regression checks: zero axe-core violations across 17 desktop pages after motion settled; zero overflow at 390/1440 px; zero broken local links, broken images or browser-console errors.

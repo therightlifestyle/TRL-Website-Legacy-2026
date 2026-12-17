@@ -1,6 +1,6 @@
 """Questions and contact."""
 from ..config import (
-    AUDIT, BUILD, EMAIL, HOURS, PHONE_DISPLAY, WA_AUDIT, WA_HELLO, IG, TT,
+    EMAIL, HOURS, MAIL_HELLO, PHONE_DISPLAY, WA_HELLO, IG, TT,
 )
 from ..ui import art, btn, card, cta_panel, facts, faq, icon, linkarrow, section_head, stats, tag
 
@@ -8,39 +8,36 @@ from ..ui import art, btn, card, cta_panel, facts, faq, icon, linkarrow, section
 def questions():
     items = [
         ("What exactly does TRL do?",
-         "<p>TRL works in three areas: business (guidance, setup support, strategy), creative (identity, design, content) and technology (websites, automation, AI, internal systems). Digital products are in development.</p>"
-         "<p>In practice, most engagements are a website, a systems audit, an automation flow, or a combination of the three.</p>"),
-        ("What do “available now”, “by request” and “in development” mean?",
-         "<p><strong>Available now</strong> — scoped, priced and delivered as described. <strong>By request</strong> — real capability, accepted case by case depending on fit and timing. <strong>In development</strong> — not for sale; listed so the direction is visible.</p>"
-         "<p>Nothing on this site is labelled “available” unless TRL can deliver it start to finish.</p>"),
-        ("How much does a website cost?",
-         f"<p>A fixed-scope build starts at PKR {BUILD} at the founding price (PKR 25,000 standard). The final quote depends on the number of pages and any flows, and arrives in writing before you pay anything.</p>"
-         "<p>See <a href=\"pricing.html\">pricing</a> for the full breakdown.</p>"),
-        ("What is the Systems Audit, and do I need one?",
-         f"<p>It is a written map of how work moves through your business, plus a priority list of what to fix first. It costs PKR {AUDIT} at the founding price and takes 3–5 working days.</p>"
-         "<p>You need one if you suspect time is leaking but cannot point at where. You do not need one if you already know exactly what to build.</p>"),
-        ("How do payments work?",
-         "<p>Easypaisa or bank transfer, in PKR. Builds are 50% to start and 50% before handover. Audits are paid upfront or split across delivery.</p>"
-         "<p>Always confirm the account details on WhatsApp or email before sending money. Every payment gets a written confirmation.</p>"),
+         "<p>TRL works across business, creative and technology: guidance, identity and design, websites, automation, AI and internal systems. Digital products are in development.</p>"
+         "<p>We start by understanding the situation. The right scope and price depend on your requirements.</p>"),
+        ("Is the first conversation really free?",
+         "<p>Yes. The initial discussion and project conversation carry no consultation charge and no obligation to proceed.</p>"
+         "<p>Free means the conversation only. It does not include free research, audits, strategy documents, design, development, implementation or completed deliverables.</p>"),
+        ("How is a project price decided?",
+         "<p>After discussing your requirements, TRL prepares a tailored written proposal. It defines the scope and deliverables, timeline, fixed project price, payment schedule and exclusions before you decide whether to proceed.</p>"
+         "<p>The agreed fixed price covers the defined scope. There are no hidden charges.</p>"),
+        ("What does the proposal include?",
+         "<p>The proposal clearly describes the work included, what you will receive, the timeline, fixed price, payment schedule and what is excluded. Any known third-party costs are identified separately.</p>"),
+        ("When does work begin?",
+         "<p>Only after both sides have agreed to the written proposal and payment arrangement. No work begins based on an unapproved estimate or an informal message.</p>"),
+        ("What if I request something extra?",
+         "<p>TRL will explain any effect on scope, price or timing and provide the change in writing. Additional work or third-party costs are not incurred without your approval.</p>"),
         ("Do you work in Urdu, and outside Pakistan?",
          "<p>Work happens in English and Urdu. Calls can be in either; documents are written in English unless agreed otherwise.</p>"
          "<p>Clients are mostly in Pakistan. Remote work elsewhere is possible where the time difference allows a reasonable response time.</p>"),
         ("Who owns the work?",
-         "<p>You do — once the final payment is made. Code, design files, content and accounts transfer to you at handover, and the source is yours to keep or take elsewhere.</p>"
-         "<p>TRL keeps the right to describe the project in general terms unless you ask otherwise.</p>"),
-        ("What happens if I need changes after launch?",
-         "<p>Every build includes a support window for defects — things that were meant to work and do not. New requests after that are quoted individually.</p>"
-         "<p>A monthly Care Plan is in development. It is not sold yet, and this site does not take money for it.</p>"),
+         "<p>Ownership, licences and handover are stated in the proposal and the terms. Work created specifically for you transfers as described there once the agreed payment conditions are met.</p>"),
+        ("What happens if I need changes after delivery?",
+         "<p>Any included support, revision rounds or post-delivery work are defined in the proposal. New requests outside the agreed scope are discussed and approved separately before work starts.</p>"),
         ("Does the enquiry form store my information?",
          "<p>No. The form does not send anything to a server. It assembles your message in the browser and opens WhatsApp or your email app with the text ready to send.</p>"
          "<p>Nothing is saved on this website, and no analytics or advertising scripts run here. The <a href=\"privacy.html\">privacy page</a> explains it in full.</p>"),
-        ("Can you guarantee first-page rankings or specific sales?",
-         "<p>No — and be careful with anyone who does. TRL builds sites that are fast, accessible, well-structured and correctly described to search engines. That improves the odds; it does not control them.</p>"),
+        ("Can you guarantee rankings or sales?",
+         "<p>No. TRL can agree the work, deliverables and timeline, but cannot guarantee commercial outcomes such as revenue, search rankings or conversion rates.</p>"),
         ("How long does a project take?",
-         "<p>An audit is 3–5 working days. A single website typically takes 1–3 weeks from the point content is available. Identity work is 2–4 weeks. Automation flows are 3–10 days each.</p>"
-         "<p>Timelines are confirmed in the written scope, not guessed at in a message.</p>"),
+         "<p>The proposed timeline depends on the requirements, available content and approvals. It is set out in the written proposal before you decide whether to proceed.</p>"),
         ("What if TRL is not the right fit?",
-         "<p>You will be told, plainly, and usually pointed at what you actually need — even when that is nothing.</p>"
+         "<p>You will be told plainly, and usually pointed toward what you actually need — even when that is nothing.</p>"
          "<p>The first conversation is free and carries no obligation.</p>"),
     ]
     schema = {
@@ -62,8 +59,8 @@ def questions():
       <div>
         <p class="kicker"><b>01</b> Questions</p>
         <h1 class="h1" style="margin-top:1rem">Straight answers, including the awkward ones.</h1>
-        <p class="lead">What TRL does, what things cost, who owns the work and what this website does with your information.</p>
-        <div class="actions mt-m">{btn("Ask directly", WA_HELLO, "ink", ext=True, ico="wa")}{btn("Email", "mailto:" + EMAIL, "line", ico="mail")}</div>
+        <p class="lead">How the free initial discussion works, how tailored proposals are agreed, who owns the work and what this website does with your information.</p>
+        <div class="actions mt-m">{btn("Start a Free Conversation", WA_HELLO, "ink", ext=True, ico="wa")}{btn("Email TRL", MAIL_HELLO, "line", ico="mail")}</div>
       </div>
       <div class="phero__aside">
         <p class="small">Twelve questions, answered plainly.</p>
@@ -86,7 +83,7 @@ def questions():
         <div class="rail__box">
           <h2>Useful pages</h2>
           <ul>
-            <li><a href="pricing.html">Pricing &amp; ways to start</a></li>
+            <li><a href="pricing.html">Pricing &amp; how we work</a></li>
             <li><a href="how-it-works.html">How a project runs</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="privacy.html">Privacy policy</a></li>
@@ -103,14 +100,14 @@ def questions():
     {section_head("02", "Where to go next", "Four useful doors.")}
     <div class="grid grid--4">
       <a class="card reveal" href="services.html"><div class="card__top"><span class="card__num">01</span></div><h3 class="h3 card__title">Services</h3><p>The four areas of work, with the status of each.</p><span class="card__foot"><span>Explore</span><span class="card__arrow" aria-hidden="true">→</span></span></a>
-      <a class="card reveal" href="pricing.html"><div class="card__top"><span class="card__num">02</span></div><h3 class="h3 card__title">Pricing</h3><p>Audit, builds and what is still in development.</p><span class="card__foot"><span>See prices</span><span class="card__arrow" aria-hidden="true">→</span></span></a>
+      <a class="card reveal" href="pricing.html"><div class="card__top"><span class="card__num">02</span></div><h3 class="h3 card__title">Pricing</h3><p>Free first discussion, tailored proposal and agreed fixed price.</p><span class="card__foot"><span>How it works</span><span class="card__arrow" aria-hidden="true">→</span></span></a>
       <a class="card reveal" href="projects.html"><div class="card__top"><span class="card__num">03</span></div><h3 class="h3 card__title">Work</h3><p>Three honest entries, each clearly labelled.</p><span class="card__foot"><span>See work</span><span class="card__arrow" aria-hidden="true">→</span></span></a>
-      <a class="card reveal" href="contact.html"><div class="card__top"><span class="card__num">04</span></div><h3 class="h3 card__title">Contact</h3><p>Start a project with one message.</p><span class="card__foot"><span>Get in touch</span><span class="card__arrow" aria-hidden="true">→</span></span></a>
+      <a class="card reveal" href="contact.html"><div class="card__top"><span class="card__num">04</span></div><h3 class="h3 card__title">Contact</h3><p>Start a free conversation. No charge to discuss your needs.</p><span class="card__foot"><span>Get in touch</span><span class="card__arrow" aria-hidden="true">→</span></span></a>
     </div>
   </div>
 </section>
 
-{cta_panel("Ask the question anyway.", "If the answer is not here, send it. A one-line question is a perfectly good first message.", ("Start a project", "contact.html"), ("Email TRL", "mailto:" + EMAIL))}
+{cta_panel("Start with a free conversation.", "Tell us what you need. We will discuss the requirements and explain how a tailored proposal works before any paid work begins.", ("Start a Free Conversation", WA_HELLO, True), ("Email TRL", MAIL_HELLO))}
 """
     return body, schema
 
@@ -122,14 +119,15 @@ def contact():
     <div class="phero__grid">
       <div>
         <p class="kicker"><b>01</b> Contact</p>
-        <h1 class="h1" style="margin-top:1rem">Tell us what you are trying to build.</h1>
-        <p class="lead">A few honest sentences about the situation are more useful than a perfect brief. You will get a reply the same working day.</p>
-        <div class="actions mt-m">{btn("WhatsApp now", WA_HELLO, "ink", ext=True, ico="wa")}{btn("Book an audit", "pricing.html#audit", "line")}</div>
+        <h1 class="h1" style="margin-top:1rem">Tell us what you need.</h1>
+        <p class="lead">Start with a free conversation. A few honest sentences about your needs are enough; we can work through the requirements together.</p>
+        <p class="small">No consultation charge. This first discussion is not free project work; paid work only starts after you approve a written proposal.</p>
+        <div class="actions mt-m">{btn("Start a Free Conversation", WA_HELLO, "ink", ext=True, ico="wa")}{btn("How pricing works", "pricing.html", "line")}</div>
       </div>
       <div class="phero__aside">
-        <p class="small">WhatsApp · Email · Enquiry form</p>
+        <p class="small">Free discussion · WhatsApp · Email</p>
         <p class="small">{HOURS}</p>
-        <p class="small">Replies within one working day</p>
+        <p class="small">A free conversation comes before any proposal or paid work.</p>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap"><span class="tag tag--live">Available now</span><span class="tag tag--request">By request</span></div>
       </div>
     </div>
@@ -141,7 +139,7 @@ def contact():
     <div class="split">
       <div class="stack contact-panel">
         <h2 class="h2">Send an enquiry.</h2>
-        <p class="body-lg">This form does not send anything to a server and nothing is stored. When you press one of the buttons, it assembles your message and opens WhatsApp or your email app with the text ready for you to send.</p>
+        <p class="body-lg">The initial discussion is free and carries no obligation. The form does not send anything to a server and nothing is stored. When you press one of the buttons, it assembles your message and opens WhatsApp or your email app with the text ready for you to send.</p>
 
         <form class="form" data-enquiry novalidate>
           <div class="field">
@@ -160,7 +158,7 @@ def contact():
               <option>Business — guidance, setup, strategy</option>
               <option>Creative — identity, design, content</option>
               <option>Technology — website, automation, AI</option>
-              <option>Systems Audit — PKR {AUDIT}</option>
+              <option>Systems mapping or process review</option>
               <option>Something else / not sure</option>
             </select>
           </div>
@@ -176,7 +174,7 @@ def contact():
           </div>
           <p class="form__note">By sending, you agree to the <a href="privacy.html">privacy policy</a>. Nothing on this site stores your details.</p>
           <noscript>
-            <p class="small">JavaScript is turned off, so the form cannot assemble your message. Email <a href="mailto:{EMAIL}">{EMAIL}</a> or message WhatsApp {PHONE_DISPLAY} directly — both work without scripts.</p>
+            <p class="small">JavaScript is turned off, so the form cannot assemble your message. Email <a href="{MAIL_HELLO}">{EMAIL}</a> or message WhatsApp {PHONE_DISPLAY} directly — both work without scripts.</p>
           </noscript>
         </form>
       </div>
@@ -186,7 +184,7 @@ def contact():
             <h2>Direct contact</h2>
             <ul>
               <li><a href="{WA_HELLO}" target="_blank" rel="noopener">WhatsApp {PHONE_DISPLAY}</a></li>
-              <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+              <li><a href="{MAIL_HELLO}">{EMAIL}</a></li>
               <li><a href="{IG}" target="_blank" rel="noopener">Instagram @the.right.lifestyle</a></li>
               <li><a href="{TT}" target="_blank" rel="noopener">TikTok @the.right.lifestyle</a></li>
             </ul>
@@ -194,7 +192,7 @@ def contact():
           <div class="rail__box">
             <h2>Before you write</h2>
             <ul>
-              <li><a href="pricing.html">Prices and ways to start</a></li>
+              <li><a href="pricing.html">Pricing &amp; how we work</a></li>
               <li><a href="how-it-works.html">How a project runs</a></li>
               <li><a href="faq.html">Questions people ask</a></li>
             </ul>
@@ -206,8 +204,8 @@ def contact():
         </div>
         <div>
           {facts([
-            ("First reply", "Same working day"),
-            ("Free to ask", "Yes — a first conversation costs nothing"),
+            ("First step", "A free initial conversation"),
+            ("First conversation", "Free — no consultation charge"),
             ("Languages", "English and Urdu"),
             ("Location", "Rawalpindi, Pakistan"),
           ])}
@@ -217,6 +215,6 @@ def contact():
   </div>
 </section>
 
-{cta_panel("Prefer to just talk?", "WhatsApp is the fastest route. Describe the situation in a message and you will get a straight answer about fit and cost.", ("Open WhatsApp", WA_HELLO, True), ("Book an audit", "pricing.html#audit"))}
+{cta_panel("Let's discuss your project.", "The initial conversation is free. If there is a fit, you will receive a tailored written proposal with the scope and fixed price before any work begins.", ("Start a Free Conversation", WA_HELLO, True), ("Email TRL", MAIL_HELLO))}
 """
     return body
