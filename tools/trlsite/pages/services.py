@@ -1,8 +1,12 @@
 """Services: the overview page and the four area detail pages."""
-from ..config import AUDIT, BUILD, BUILD_AFTER, WA_AUDIT, WA_BUILD, WA_SERVICE
+from ..config import STATUS
+
+STATUS_LABEL = {k: v[0] for k, v in STATUS.items()}
+STATUS_CLASS = {k: v[1] for k, v in STATUS.items()}
+from ..config import AUDIT, BUILD, BUILD_AFTER, AUDIT_AFTER, WA_AUDIT, WA_BUILD, WA_SERVICE
 from ..ui import (
-    bullets, btn, card, cta_panel, deflist, facts, linkarrow, plate, rows,
-    section_head, steps, tag,
+    area_card, art, bullets, btn, card, cta_panel, deflist, facts, linkarrow,
+    plate, rows, section_head, stats, steps, tag,
 )
 
 
@@ -15,20 +19,26 @@ def _detail(cfg):
         f'<li><a href="{h}">{t}</a></li>' for t, h in cfg["related"]
     )
     return f"""
-<section class="phero">
-  <div class="wrap">
+<section class="phero phero--media">
+  <div class="wrap wrap--wide">
     <div class="phero__grid">
       <div>
         <p class="kicker"><b>{cfg["num"]}</b> Services · {cfg["area"]}</p>
         <h1 class="h1" style="margin-top:1rem">{cfg["title"]}</h1>
         <p class="lead">{cfg["lead"]}</p>
+        <div class="actions mt-m">{btn(cfg["cta"], cfg["cta_href"], "ink", ext=cfg.get("cta_ext", False), ico="arrow")}{btn("All services", "services.html", "line")}</div>
+        <div class="hero__proof" style="--text-3:var(--text-3)">
+          <span class="tag {STATUS_CLASS[cfg["status"]]}">{STATUS_LABEL[cfg["status"]]}</span>
+          <span class="small" style="align-self:center">{cfg["start_note"]}</span>
+        </div>
       </div>
-      <div class="phero__aside">
-        <div>{tag(cfg["status"])}</div>
-        <p class="small">{cfg["aside"]}</p>
-        <p class="small">{cfg["start_note"]}</p>
-        <div class="actions">{btn(cfg["cta"], cfg["cta_href"], "ink", ext=cfg.get("cta_ext", False), ico="arrow")}</div>
-      </div>
+      <figure class="phero__visual">
+        <img src="assets/img/art-{cfg["plate"]}-1400.jpg"
+             srcset="assets/img/art-{cfg["plate"]}-800.jpg 800w, assets/img/art-{cfg["plate"]}-1400.jpg 1400w"
+             sizes="(max-width: 1000px) 100vw, 44vw" alt="{cfg["plate_alt"]}"
+             width="1400" height="764" fetchpriority="high" decoding="async">
+        <figcaption>{cfg["area"]} · area {cfg["num"]}</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -100,20 +110,21 @@ def services():
     ])
 
     body = f"""
-<section class="phero">
-  <div class="wrap">
+<section class="phero phero--media">
+  <div class="wrap wrap--wide">
     <div class="phero__grid">
       <div>
         <p class="kicker"><b>01</b> Services</p>
         <h1 class="h1" style="margin-top:1rem">What TRL does — grouped, explained, and honestly labelled.</h1>
         <p class="lead">Four areas of work. Inside each one every service says what it is, who it helps, what you receive and how to start.</p>
+        <div class="actions mt-m">{btn("Start a project", "contact.html", "ink", ico="arrow")}{btn("See pricing", "pricing.html", "line")}</div>
       </div>
-      <div class="phero__aside">
-        <p class="small">Available now: technology and systems work, including websites, automation and audits.</p>
-        <p class="small">By request: creative and business work, accepted case by case.</p>
-        <p class="small">In development: digital products and platforms.</p>
-        <div class="actions">{btn("Start a project", "contact.html", "ink", ico="arrow")}</div>
-      </div>
+      <figure class="phero__visual">
+        <img src="assets/img/art-technology-1400.jpg" srcset="assets/img/art-technology-800.jpg 800w, assets/img/art-technology-1400.jpg 1400w"
+             sizes="(max-width: 1000px) 100vw, 44vw" alt="A dark code editor with green syntax highlights on a modern display."
+             width="1400" height="764" fetchpriority="high" decoding="async">
+        <figcaption>Available now · by request · in development</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -122,10 +133,10 @@ def services():
   <div class="wrap">
     {section_head("02", "The four areas", "Start with the area that matches your problem.")}
     <div class="grid grid--4">
-      {card("A", "Business", "Direction, setup and operating model — for the decisions that come before anything is designed.", "services-business.html", status="request", foot="Explore business")}
-      {card("B", "Creative", "Identity and content that make a serious business look serious.", "services-creative.html", status="request", foot="Explore creative")}
-      {card("C", "Technology", "Sites, automation, AI and internal systems — the area TRL delivers most often.", "services-technology.html", status="live", foot="Explore technology")}
-      {card("D", "Ventures", "Digital products and tools being built for release later.", "services-ventures.html", status="dev", foot="What is coming")}
+      {area_card("A", "Business", "Direction, setup and operating model — the decisions that come before anything is designed.", "services-business.html", image="business", alt="Business charts, grid paper and a green notebook on a desk.", status="request", items=("Guidance", "Setup support", "Strategy"), foot="Explore")}
+      {area_card("B", "Creative", "Identity and content that make a serious business look serious.", "services-creative.html", image="creative", alt="A brand identity kit with printed cards, swatches and embossed paper.", status="request", items=("Identity", "Visual design", "Content"), foot="Explore")}
+      {area_card("C", "Technology", "Sites, automation, AI and internal systems — the area TRL delivers most often.", "services-technology.html", image="technology", alt="A dark code editor with green syntax highlights.", status="live", items=("Websites", "Automation", "Systems"), foot="Explore")}
+      {area_card("D", "Ventures", "Digital products and tools being built for release later.", "services-ventures.html", image="ventures", alt="A matte black product prototype with a thin green ring.", status="dev", items=("Templates", "Tools", "Platforms"), foot="What is coming")}
     </div>
   </div>
 </section>
@@ -148,16 +159,20 @@ def services():
   </div>
 </section>
 
-<section class="section section--ink">
+<section class="section section--canvas">
   <div class="wrap">
     <div class="split">
       <div class="stack">
         <p class="kicker"><b>05</b> Not sure which area</p>
         <h2 class="h2">Start with the audit.</h2>
-      </div>
-      <div class="stack">
         <p class="body-lg">If the problem is “we are busy but nothing is moving”, a Systems Audit is the cheapest way to find out what is actually happening. It is a written map of your process and a short list of what to fix first — useful whether or not you hire TRL afterwards.</p>
-        <div class="actions mt-m">{btn(f"Book an audit · PKR {AUDIT}", "pricing.html#audit", "light")}{btn("See pricing", "pricing.html", "outline-light")}</div>
+        <div class="actions mt-m">{btn("See how the audit works", "pricing.html#audit")}{linkarrow("See pricing", "pricing.html")}</div>
+      </div>
+      <div class="audit-card reveal">
+        <p class="audit-card__label">Systems Audit</p>
+        <p class="audit-card__price">PKR {AUDIT}</p>
+        <p class="audit-card__meta">Founding price · PKR {AUDIT_AFTER} standard</p>
+        {facts([("Deliverable", "One page: process map and fix list"), ("Delivery", "3–5 working days"), ("Use", "Yours to keep, hire or not")])}
       </div>
     </div>
   </div>
@@ -404,19 +419,22 @@ def services_technology():
 # ── D · VENTURES ────────────────────────────────────────────────────────────
 def services_ventures():
     body = f"""
-<section class="phero">
-  <div class="wrap">
+<section class="phero phero--media">
+  <div class="wrap wrap--wide">
     <div class="phero__grid">
       <div>
         <p class="kicker"><b>02</b> Services · Digital products &amp; ventures</p>
         <h1 class="h1" style="margin-top:1rem">Digital products, tools and platforms — in development.</h1>
         <p class="lead">The long-term half of TRL: products that make the same clarity available to people who are not ready to hire anyone yet.</p>
+        <div class="actions mt-m">{btn("Talk about a custom project", "contact.html", "ink", ico="arrow")}{btn("See what is available now", "services-technology.html", "line")}</div>
+        <p class="small mt-m">Nothing on this page is for sale. No prices, no dates and no waiting list — only the direction.</p>
       </div>
-      <div class="phero__aside">
-        <div>{tag("dev")}</div>
-        <p class="small">Nothing on this page is for sale. No prices, no dates and no waiting list — only the direction.</p>
-        <div class="actions">{btn("Talk about a custom project", "contact.html", "ink", ico="arrow")}</div>
-      </div>
+      <figure class="phero__visual">
+        <img src="assets/img/art-ventures-1400.jpg" srcset="assets/img/art-ventures-800.jpg 800w, assets/img/art-ventures-1400.jpg 1400w"
+             sizes="(max-width: 1000px) 100vw, 44vw" alt="A matte black product prototype with a thin green light ring on a concrete plinth."
+             width="1400" height="764" fetchpriority="high" decoding="async">
+        <figcaption>In development · concept visual, not a released product</figcaption>
+      </figure>
     </div>
   </div>
 </section>

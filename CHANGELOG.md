@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — 2026-12-17 · V2 visual redesign (review build)
+- Responded to rejection of the minimal/editorial v6 visual result with a more layered, photographic direction: dark studio hero, overlapping browser/phone stage, alternating paper/canvas/ink surfaces, art-led service tiles and stronger green accents.
+- Reworked all 17 generated pages while retaining the established positioning, accurate service statuses and pricing, and the local-only WhatsApp/email enquiry flow.
+- Added seven custom image families in optimised WebP/JPEG sizes; used real local site captures inside the hero device mockups.
+- Improved mobile hero composition, service-detail media captions, row navigation, audit pricing panel, menu transitions and reduced-motion-compatible reveal staggering.
+- Accessibility and regression checks: zero axe-core violations across 17 desktop pages after motion settled; zero overflow at 390/1440 px; zero broken local links, broken images or browser-console errors.
+- Review screenshots and detailed verification: [`docs/pr/v2/`](docs/pr/v2/README.md). This entry is an unmerged review build, not a release.
+
 ## 2026-12-17 · v6.0.0 — Complete brand and website transformation
 - Rebuilt the brand around a clear positioning: a creative and technology brand across business, creative, technology and digital ventures. New line: **Ideas deserve execution.**
 - New design system: monochrome editorial palette (ink, paper, silver, warm canvas) with a single restrained accent (TRL green). New typography scale, oversized display type, hairline rules, numbered sections, and a full component library in `assets/css/style.css`.

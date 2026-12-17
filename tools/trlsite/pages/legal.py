@@ -22,7 +22,7 @@ def _legal(title, kicker, lead, sections, updated=LEGAL_UPDATED):
     )
     return f"""
 <section class="phero">
-  <div class="wrap">
+  <div class="wrap wrap--wide">
     <div class="phero__grid">
       <div>
         <p class="kicker"><b>{kicker}</b> Legal</p>
@@ -39,7 +39,7 @@ def _legal(title, kicker, lead, sections, updated=LEGAL_UPDATED):
 </section>
 
 <section class="section">
-  <div class="wrap">
+  <div class="wrap wrap--wide">
     <div class="split">
       <nav class="rail" aria-label="On this page">
         <div class="rail__box"><h2>Contents</h2><ul>{toc}</ul></div>
@@ -137,27 +137,42 @@ def terms():
 
 def not_found():
     return f"""
-<section class="section" style="min-height:62vh;display:grid;align-items:center">
-  <div class="wrap">
-    <div class="split">
-      <div class="stack">
+<section class="hero" style="padding-bottom:clamp(3rem,6vw,5rem)">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="wrap wrap--wide">
+    <div class="hero__inner">
+      <div class="hero__copy">
         <p class="kicker"><b>404</b> Page not found</p>
-        <h1 class="display--sm" style="margin-top:1rem">This page has moved on.</h1>
-        <p class="lead">The link is broken or the page no longer exists. Everything worthwhile is one step away.</p>
-        <div class="actions mt-m">
-          {btn("Back to home", "index.html", "ink", ico="arrow")}
-          {btn("Explore services", "services.html", "line")}
+        <h1 class="display hero__title" style="max-width:14ch">This page has moved on.</h1>
+        <p class="hero__sub">The link is broken or the page no longer exists. Everything worthwhile is one step away.</p>
+        <div class="actions hero__actions">
+          {btn("Back to home", "index.html", "light", ico="arrow")}
+          {btn("Explore services", "services.html", "outline-light")}
+        </div>
+
+      </div>
+      <div class="stage" style="min-height:0">
+        <div class="founder-card" style="width:100%">
+          <span class="founder-card__mark" aria-hidden="true">404</span>
+          <div>
+            <p class="founder-card__name">Nothing here.</p>
+            <p class="founder-card__role">But the rest of the site works.</p>
+          </div>
+          <p class="founder-card__line">Start with the four areas of work, the three honest project entries, or send a message directly.</p>
+          <div class="actions">{btn("Start a project", "contact.html", "outline-light", sm=True)}</div>
         </div>
       </div>
-      <div class="stack">
-        <p class="kicker">Useful instead</p>
-        <div class="actions" style="flex-direction:column;align-items:flex-start;gap:1rem">
-          {linkarrow("Selected work", "projects.html")}
-          {linkarrow("How we work", "how-it-works.html")}
-          {linkarrow("Pricing", "pricing.html")}
-          {linkarrow("Contact", "contact.html")}
-        </div>
-      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap wrap--wide">
+    <div class="grid grid--4">
+      <a class="card reveal" href="services.html"><div class="card__top"><span class="card__num">01</span></div><h2 class="h3 card__title">Services</h2><p>Four areas of work, each honestly labelled.</p><span class="card__foot"><span>Explore</span><span class="card__arrow" aria-hidden="true">→</span></span></a>
+      <a class="card reveal" href="projects.html"><div class="card__top"><span class="card__num">02</span></div><h2 class="h3 card__title">Work</h2><p>Three entries: live, demonstration, template.</p><span class="card__foot"><span>See work</span><span class="card__arrow" aria-hidden="true">→</span></span></a>
+      <a class="card reveal" href="pricing.html"><div class="card__top"><span class="card__num">03</span></div><h2 class="h3 card__title">Pricing</h2><p>Audit, builds and what is still in development.</p><span class="card__foot"><span>See prices</span><span class="card__arrow" aria-hidden="true">→</span></span></a>
+      <a class="card reveal" href="contact.html"><div class="card__top"><span class="card__num">04</span></div><h2 class="h3 card__title">Contact</h2><p>Start a project with one message.</p><span class="card__foot"><span>Get in touch</span><span class="card__arrow" aria-hidden="true">→</span></span></a>
     </div>
   </div>
 </section>

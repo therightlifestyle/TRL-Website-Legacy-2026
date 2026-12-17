@@ -86,6 +86,19 @@
 
   /* ---------- reveal on scroll ---------- */
   var revealables = document.querySelectorAll(".reveal");
+
+  // Stagger siblings that share a parent so groups cascade instead of popping.
+  if (revealables.length) {
+    var byParent = new Map();
+    Array.prototype.forEach.call(revealables, function (el) {
+      var key = el.parentNode;
+      if (!byParent.has(key)) byParent.set(key, 0);
+      var i = byParent.get(key);
+      byParent.set(key, i + 1);
+      if (i > 0) el.style.setProperty("--d", Math.min(i * 70, 280) + "ms");
+    });
+  }
+
   if (revealables.length) {
     if ("IntersectionObserver" in window && !reduceMotion.matches) {
       var io = new IntersectionObserver(
