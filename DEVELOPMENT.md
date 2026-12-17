@@ -34,7 +34,7 @@ edit. The exception is content that is not generated: `README.md`, this file,
 
 ```
 tools/build.py              page registry: file → title, description, body, schema
-tools/trlsite/config.py     brand, contact, prices, navigation, WhatsApp templates
+tools/trlsite/config.py     brand, contact, free-discussion messaging, navigation, WhatsApp/email templates
 tools/trlsite/ui.py         page shell + reusable components
 tools/trlsite/pages/
   core.py                   home, about, founder, who we help
@@ -48,19 +48,21 @@ To add a page: write a builder function that returns an HTML body string, then
 add one row to `PAGES` in `tools/build.py`. The header, footer, canonical URL,
 Open Graph tags, schema and sitemap entry are handled automatically.
 
-## Changing prices, contact details or the founder's name
+## Changing public offer messaging, contact details or the founder's name
 
-Everything public is declared once, in `tools/trlsite/config.py`:
+Public contact details and the free-conversation messaging are declared in `tools/trlsite/config.py`:
 
-- `AUDIT`, `BUILD`, `CARE` — published offers
+- `FREE_DISCUSSION`, `PROPOSAL_PROMISE` — the public pricing approach
+- `WA_HELLO`, `MAIL_HELLO` — prefilled WhatsApp and email project enquiry links
 - `PHONE_DISPLAY`, `WA_NUMBER`, `EMAIL` — contact details
 - `FOUNDER`, `FOUNDER_LEGAL` — display name and the name shown on payment records
 - `NAV`, `FOOTER_COLS` — navigation structure
 - `LEGAL_UPDATED` — manual date; change it only when the legal text itself changes
 
-Do not change published prices without the founder's approval. After changing
-anything in `config.py`, rebuild and check `pricing.html`, `contact.html` and the
-footer.
+After changing public messaging in `config.py`, rebuild and check `pricing.html`,
+`contact.html`, the WhatsApp/email links and shared header/footer. The public
+pricing model is a free initial discussion followed by a tailored, written fixed-price
+proposal; do not add package prices, assumed payment terms or implied free deliverables.
 
 ## Design system
 

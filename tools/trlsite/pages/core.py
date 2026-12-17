@@ -1,7 +1,7 @@
 """Core brand pages: home, about, founder, who we help."""
 from ..config import (
-    ABBR, AUDIT, BUILD, CITY, EMAIL, FOUNDER, IG, PHILOSOPHY, PHONE_DISPLAY,
-    POSITIONING, TT, WA_AUDIT, WA_HELLO,
+    ABBR, CITY, EMAIL, FOUNDER, IG, MAIL_HELLO, PHILOSOPHY, PHONE_DISPLAY,
+    POSITIONING, TT, WA_HELLO,
 )
 from ..ui import (
     area_card, art, browser_frame, bullets, btn, card, cta_panel, deflist, facts,
@@ -38,7 +38,7 @@ def home():
     )
 
     featured = rows([
-        ("Systems audit", "A written map of how work moves through your business — and where it leaks time.", "pricing.html#audit"),
+        ("Systems mapping", "A possible scoped deliverable: see how work moves and where time is lost.", "pricing.html#proposal"),
         ("Websites &amp; digital presence", "A fast, honest site that explains what you do and gives people one clear next step.", "services-technology.html"),
         ("Automation &amp; AI", "WhatsApp flows, enquiry routing and assistants that answer the questions you repeat all day.", "services-technology.html"),
         ("Brand identity", "Name, mark, type, colour and the rules that keep them consistent.", "services-creative.html"),
@@ -54,7 +54,7 @@ def home():
         + pcard("The Right Lifestyle — brand & website", "Identity system, 17-page architecture and a hand-written static build.",
                 "projects.html#trl-site", meta="P.01 · Live project", image="technology", status="live",
                 alt="A dark code editor with green syntax highlights.")
-        + pcard("Systems Map", "The one-page deliverable at the centre of every audit: steps, owners and hand-offs.",
+        + pcard("Systems Map", "An example of a possible scoped deliverable: steps, owners and hand-offs.",
                 "projects.html#systems-map", meta="P.03 · Deliverable template", image="studio", status="request",
                 alt="A calm studio interior with a long table and green chair.")
         + "</div>"
@@ -87,7 +87,7 @@ def home():
         <h1 class="display hero__title">Ideas deserve execution.</h1>
         <p class="hero__sub">{POSITIONING}</p>
         <div class="actions hero__actions">
-          {btn("Start a project", "contact.html", "light", ico="arrow")}
+          {btn("Start a Free Conversation", "contact.html", "light", ico="arrow")}
           {btn("Explore services", "services.html", "outline-light")}
         </div>
         <div class="hero__proof">
@@ -101,12 +101,12 @@ def home():
         {phone_frame(shot("assets/img/shot-projects-mobile.jpg", "The TRL projects page shown on a phone.", width=280, height=560))}
         <div class="stage__chip">
           <em aria-hidden="true">→</em>
-          <span><b>Systems Audit</b>PKR {AUDIT} · 3–5 working days</span>
+          <span><b>Start with a free conversation</b>No charge to discuss your needs</span>
         </div>
       </div>
     </div>
   </div>
-  {ticker(["Websites &amp; digital presence", "Automation &amp; AI", "Brand identity", "Systems audit", "Business guidance", "Creative direction", "Internal tools", "Digital products"])}
+  {ticker(["Websites &amp; digital presence", "Automation &amp; AI", "Brand identity", "Process mapping", "Business guidance", "Creative direction", "Internal tools", "Digital products"])}
 </section>
 
 <section class="section section--tight bg-grid">
@@ -122,7 +122,7 @@ def home():
         <div class="actions mt-m">{linkarrow("About the brand", "about.html")}{linkarrow("How we work", "how-it-works.html")}</div>
       </div>
     </div>
-    {stats([(f"PKR {AUDIT}", "Systems Audit, founding price"), ("3–5 days", "Audit delivery"), ("50 / 50", "Payment on builds"), ("10am–10pm", "Every day, PKT")])}
+    {stats([("FREE", "Initial discussion"), ("Your needs", "Understood first"), ("Fixed price", "Agreed in writing"), ("No surprises", "No unapproved extras")])}
   </div>
 </section>
 
@@ -217,13 +217,13 @@ def home():
         <h2 class="h2">Built by one person, accountable end to end.</h2>
         <p class="body-lg">TRL is run by {FOUNDER} from {CITY}. There is no account manager and no hand-off to a team you never meet — the person you speak to is the person building it.</p>
         <p class="body-lg">The brand exists to make useful opportunities, knowledge and technology more accessible to people who are usually priced out of them.</p>
-        <div class="actions mt-m">{btn("Start a project", "contact.html", "ink", ico="arrow")}{linkarrow("Read the founder’s note", "founder.html")}</div>
+        <div class="actions mt-m">{btn("Start a Free Conversation", "contact.html", "ink", ico="arrow")}{linkarrow("Read the founder’s note", "founder.html")}</div>
       </div>
     </div>
   </div>
 </section>
 
-{cta_panel("Tell us what you are trying to build.", "One message is enough to start. Describe the idea or the bottleneck and we will tell you honestly whether we are the right people for it.", ("Start a project", "contact.html"), ("See how we work", "how-it-works.html"))}
+{cta_panel("Start with a conversation.", "The initial discussion is free. Tell us what you need; we will understand the requirements and, if there is a fit, prepare a tailored proposal before any paid work begins.", ("Start a Free Conversation", "contact.html"), ("See how we work", "how-it-works.html"))}
 """
     return body
 
@@ -269,7 +269,7 @@ def about():
         <p class="kicker"><b>01</b> About TRL</p>
         <h1 class="h1" style="margin-top:1rem">A creative and technology brand, built to make ideas usable.</h1>
         <p class="lead">{POSITIONING}</p>
-        <div class="actions mt-m">{btn("Start a project", "contact.html", "ink", ico="arrow")}{btn("See the work", "projects.html", "line")}</div>
+        <div class="actions mt-m">{btn("Start a Free Conversation", "contact.html", "ink", ico="arrow")}{btn("See the work", "projects.html", "line")}</div>
       </div>
       <figure class="phero__visual">
         <img src="assets/img/art-studio-1400.jpg" srcset="assets/img/art-studio-800.jpg 800w, assets/img/art-studio-1400.jpg 1400w"
@@ -374,7 +374,7 @@ def about():
   </div>
 </section>
 
-{cta_panel("Work with TRL.", "If your problem fits what we do, say hello. If it does not, we will say that too.", ("Start a project", "contact.html"), ("Explore services", "services.html"))}
+{cta_panel("Start with TRL for free.", "The initial conversation is free. We will discuss your needs, then prepare a tailored written proposal for you to review before any paid work begins.", ("Start a Free Conversation", "contact.html"), ("Explore services", "services.html"))}
 """
     return body
 
@@ -389,7 +389,7 @@ def founder():
         <p class="kicker"><b>01</b> Founder</p>
         <h1 class="h1" style="margin-top:1rem">{FOUNDER}</h1>
         <p class="lead">Founder of TRL — The Right Lifestyle. Working from {CITY}, building for people who need a practical version of the help usually reserved for bigger companies.</p>
-        <div class="actions mt-m">{btn("Start a project", "contact.html", "ink", ico="arrow")}{btn("WhatsApp", WA_HELLO, "line", ext=True, ico="wa")}</div>
+        <div class="actions mt-m">{btn("Start a Free Conversation", "contact.html", "ink", ico="arrow")}{btn("Free conversation on WhatsApp", WA_HELLO, "line", ext=True, ico="wa")}</div>
       </div>
       <div class="founder-card">
         <span class="founder-card__mark" aria-hidden="true">RM</span>
@@ -397,8 +397,8 @@ def founder():
           <p class="founder-card__name">{FOUNDER}</p>
           <p class="founder-card__role">Founder · Creative direction · Systems · Delivery</p>
         </div>
-        <p class="founder-card__line">English and Urdu · {CITY}, Pakistan · replies within one working day</p>
-        <div class="actions"><a class="linkarrow linkarrow--light" href="mailto:{EMAIL}">{EMAIL}</a></div>
+        <p class="founder-card__line">English and Urdu · {CITY}, Pakistan · direct founder contact</p>
+        <div class="actions"><a class="linkarrow linkarrow--light" href="{MAIL_HELLO}">{EMAIL}</a></div>
       </div>
     </div>
   </div>
@@ -441,13 +441,13 @@ def founder():
         <p class="kicker"><b>04</b> How to work with him</p>
         <h2 class="h2">One person, direct contact, written scope.</h2>
         <p class="body-lg">You will not be passed to an account manager. Projects are accepted only when the work fits the capability and the calendar — and that is explained before anything is agreed.</p>
-        <div class="actions mt-m">{btn("Start a project", "contact.html", "ink", ico="arrow")}{btn("WhatsApp", WA_HELLO, "line", ext=True, ico="wa")}</div>
+        <div class="actions mt-m">{btn("Start a Free Conversation", "contact.html", "ink", ico="arrow")}{btn("Free conversation on WhatsApp", WA_HELLO, "line", ext=True, ico="wa")}</div>
       </div>
     </div>
   </div>
 </section>
 
-{cta_panel("Talk directly to the founder.", "Describe the situation in a message. You will get a straight answer about fit, timing and cost.", ("Send a message", "contact.html"), ("Read about TRL", "about.html"))}
+{cta_panel("Talk directly to the founder.", "Start with a free conversation. Describe what you need and we will discuss the requirements before preparing a tailored proposal.", ("Start a Free Conversation", "contact.html"), ("Read about TRL", "about.html"))}
 """
     return body
 
@@ -471,7 +471,7 @@ def who_we_help():
         <p class="kicker"><b>01</b> Who we help</p>
         <h1 class="h1" style="margin-top:1rem">Different starting points. The same need for something that works.</h1>
         <p class="lead">TRL works with individuals, business owners and small teams. The offer changes with the situation; the standard does not.</p>
-        <div class="actions mt-m">{btn("Start a project", "contact.html", "ink", ico="arrow")}</div>
+        <div class="actions mt-m">{btn("Start a Free Conversation", "contact.html", "ink", ico="arrow")}</div>
       </div>
       <div class="phero__aside">
         <div>{tag("live")} <span class="small">Technology &amp; systems</span></div>
@@ -507,6 +507,6 @@ def who_we_help():
   </div>
 </section>
 
-{cta_panel("Not sure where you fit?", "Send a short description of the situation. We will tell you which area it belongs to — or that it belongs somewhere else.", ("Ask a question", "contact.html"), ("Read the questions page", "faq.html"))}
+{cta_panel("Not sure where you fit?", "Send a short description of the situation. We will tell you which area it belongs to — or that it belongs somewhere else.", ("Start a Free Conversation", "contact.html"), ("Read the questions page", "faq.html"))}
 """
     return body

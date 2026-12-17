@@ -6,7 +6,7 @@ Output:  plain HTML in the repository root (GitHub Pages serves it as-is),
          plus sitemap.xml, robots.txt and manifest.webmanifest.
 
 Content lives in tools/trlsite/pages/*.py; shared chrome and components in
-tools/trlsite/ui.py; brand, contact and price constants in trlsite/config.py.
+tools/trlsite/ui.py; brand, contact and pricing approach in trlsite/config.py.
 """
 import datetime
 import pathlib
@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 from trlsite import ui                                    # noqa: E402
-from trlsite.config import AUDIT, BASE, BRAND, BUILD       # noqa: E402
+from trlsite.config import BASE, BRAND       # noqa: E402
 from trlsite.pages import core, legal, services, support, work  # noqa: E402
 
 TODAY = datetime.date.today().isoformat()
@@ -87,17 +87,11 @@ PAGES = [
     (
         "services-technology.html",
         "Websites, automation, AI and digital systems | TRL",
-        f"Fast, accessible websites from PKR {BUILD} and the automation that removes repetitive work: WhatsApp flows, orders, follow-ups, AI assistants and internal tools.",
+        "Fast, accessible websites and the automation that removes repetitive work: WhatsApp flows, orders, follow-ups, AI assistants and internal tools. Projects are scoped to your requirements and priced in a written proposal.",
         services.services_technology(),
         {"current": "services.html", "schema": service_schema(
             "Website and systems development",
-            "Static, accessible websites plus automation flows, AI assistants and internal tools for small businesses.",
-            {"offers": {
-                "@type": "Offer",
-                "priceCurrency": "PKR",
-                "price": "15000",
-                "description": "Founding price for a fixed-scope website build.",
-            }},
+            "Static, accessible websites plus automation flows, AI assistants and internal tools for small businesses, scoped and priced in a written proposal.",
         )},
     ),
     (
@@ -117,14 +111,14 @@ PAGES = [
     (
         "how-it-works.html",
         "How we work — from first message to handover | TRL",
-        "The full process: discover, explore, enquire, scope, confirm, execute, deliver and follow up. Communication, approvals and delivery expectations explained.",
+        "The project process: a free first conversation, requirements discussion, tailored written proposal, agreed fixed price and approved execution.",
         work.how_it_works(),
         {"current": "how-it-works.html"},
     ),
     (
         "pricing.html",
-        f"Pricing — Systems Audit PKR {AUDIT}, builds from PKR {BUILD} | TRL",
-        f"Systems Audit PKR {AUDIT} (founding). Website and system builds from PKR {BUILD}. Care Plan in development and not for sale. Payment, scope and terms in plain language.",
+        "Pricing & how we work — free first conversation | TRL",
+        "Start with a free project discussion. Receive a tailored proposal with scope, deliverables, timeline, fixed price, payment schedule and exclusions before any work begins.",
         work.pricing(),
         {},
     ),
@@ -159,14 +153,14 @@ PAGES = [
     (
         "faq.html",
         "Questions and answers about TRL, pricing and process",
-        "What TRL does, what the service labels mean, what things cost, how payment and ownership work, and what this website does with your information.",
+        "What TRL does, how the free initial discussion works, how proposals and fixed project prices are agreed, and what this website does with your information.",
         FAQ_BODY,
         {"schema": FAQ_SCHEMA},
     ),
     (
         "contact.html",
-        "Contact TRL — start a project",
-        "Send an enquiry by WhatsApp, email or the form. A few sentences about the situation is enough for a straight answer about fit, timing and cost.",
+        "Contact TRL — start a free conversation",
+        "Start with a free discussion by WhatsApp, email or the enquiry form. Requirements are understood before a tailored fixed-price proposal is prepared.",
         support.contact(),
         {"current": "contact.html"},
     ),
@@ -180,7 +174,7 @@ PAGES = [
     (
         "terms.html",
         "Terms of service | TRL",
-        "Scope, quotes, payment, delivery, revisions, ownership, confidentiality, liability and refunds for TRL engagements. Governed by the laws of Pakistan.",
+        "The free initial discussion, written fixed-price project proposals, payment schedules, scope changes and service terms for TRL engagements in Pakistan.",
         legal.terms(),
         {},
     ),
@@ -263,4 +257,4 @@ if __name__ == "__main__":
     for fname, size in pages:
         print(f"  {fname:26} {size:>7,} B")
     print(f"Sitemap: {count} URLs · robots.txt · manifest.webmanifest")
-    print(f"Brand: {BRAND} · audit PKR {AUDIT} · builds from PKR {BUILD}")
+    print(f"Brand: {BRAND} · free initial discussion · tailored fixed-price proposals")

@@ -76,7 +76,7 @@
     });
 
     // If the viewport grows past the mobile breakpoint, reset the menu.
-    var wide = window.matchMedia("(min-width: 901px)");
+    var wide = window.matchMedia("(min-width: 940px)");
     var onWide = function (ev) {
       if (ev.matches && !menu.hidden) closeMenu(false);
     };
@@ -151,7 +151,8 @@
       }
 
       var lines = [
-        "Hi Rashid, this is an enquiry from the TRL website.",
+        "Hi Rashid, I would like to start with a free initial conversation about my project.",
+        "I understand any paid work will be described in a written proposal with scope, deliverables, timeline, fixed price, payment schedule and exclusions, and will only begin after I approve it.",
         "",
         "Name: " + name.value.trim(),
       ];
@@ -165,7 +166,7 @@
       return {
         text: lines.join("\n"),
         email: {
-          subject: "Website enquiry — " + interest.value.replace(/\s+/g, " ").trim(),
+          subject: "Free project conversation — " + interest.value.replace(/\s+/g, " ").trim(),
           body: lines.join("\r\n"),
         },
       };
